@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Playlists · A to B Side</title>
+  <meta name="description" content="A to B Side builds music for your space. Press play on sample playlists built for cafés, bars and shops.">
+  <meta name="theme-color" content="#4e182a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Icon sprite: built from the SVG/SVG button assets. Fill follows currentColor so CSS can recolour them. -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-prev" viewBox="0 0 59.82 59.82"><path d="M29.91,0c16.52,0,29.91,13.39,29.91,29.91s-13.39,29.91-29.91,29.91S0,46.43,0,29.91,13.39,0,29.91,0ZM19.96,18.95v21.91h3.41v-9.7l16.48,9.51v-21.46l-16.48,9.51v-9.79h-3.41Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 59.82 59.82"><path d="M29.91,0C13.39,0,0,13.39,0,29.91s13.39,29.91,29.91,29.91,29.91-13.39,29.91-29.91S46.43,0,29.91,0ZM39.85,18.95v21.91h-3.41v-9.7l-16.48,9.51v-21.46l16.48,9.51v-9.79h3.41Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 80.15 80.15"><path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM38.42,54.71h-7.67v-29.27h7.67v29.27ZM49.39,54.71h-7.67v-29.27h7.67v29.27Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 80.15 80.15"><path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM29.24,57.2V22.95l29.67,17.13-29.67,17.13Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="A to B Side, home">
+        <span class="mini-vinyl" aria-hidden="true"></span>
+        <span class="brand-name">A to B Side</span>
+      </a>
+
+      <p class="now-ticker" aria-live="polite">
+        <span class="now-label">Currently Playing:</span>
+        <span class="ticker-window"><span class="ticker-text" id="tickerText">Playlists</span></span>
+      </p>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="index.html" aria-current="page">Playlists</a>
+        <a href="rates.html">Rates</a>
+        <a href="blog.html">Blog</a>
+        <a class="btn btn-dark btn-sm" href="rates.html#hire">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="intro">
+      <h1>Sample Playlists</h1>
+      <p class="lede">Press play. These are the playlists I&rsquo;ve built so far, so you can hear the work instead of reading about it.</p>
+    </section>
+
+    <div class="playlist-tabs" id="playlistTabs" role="tablist" aria-label="Choose a sample playlist"></div>
+
+    <!-- Main playlist player -->
+    <section class="glass player-card" id="playerCard" aria-labelledby="plTitle" data-scope="playlist">
+      <div class="pc-grid">
+        <div class="pc-art-col">
+          <div class="art-stack">
+            <div class="vinyl" aria-hidden="true"><span class="vinyl-label"></span></div>
+            <div class="art art-lg" id="plArt"></div>
+          </div>
+          <div class="pc-art-meta">
+            <span class="pill pill-dark" id="nowPill">Press play</span>
+            <a class="spotify-link" id="plSpotify" href="#" target="_blank" rel="noopener">Open in Spotify &#8599;</a>
+          </div>
+          <p class="np-line" id="npLine" aria-live="polite"></p>
+        </div>
+
+        <div class="pc-info">
+          <h2 class="pl-title" id="plTitle">Loading&hellip;</h2>
+          <p class="pl-meta" id="plMeta"></p>
+          <ul class="tags" id="plTags" aria-label="Genre and mood tags"></ul>
+          <div class="pl-desc" id="plDesc"></div>
+          <ol class="tracklist" id="trackList"></ol>
+          <button class="link-btn" id="showAllBtn" type="button" hidden></button>
+        </div>
+      </div>
+
+      <div class="pc-controls">
+        <div class="controls" role="group" aria-label="Playlist controls">
+          <button class="ctl" data-action="prev" aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+          <button class="ctl ctl-lg" data-action="play" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+          <button class="ctl ctl-lg" data-action="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+          <button class="ctl" data-action="next" aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+        </div>
+        <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" data-role="seek">
+        <p class="time time-lg"><span data-role="cur">00:00</span> / <span data-role="dur">00:00</span></p>
+      </div>
+    </section>
+
+    <!-- Featured songs -->
+    <section class="featured" aria-labelledby="featuredTitle">
+      <h2 class="section-title" id="featuredTitle">Featured Songs</h2>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="glass cta" aria-labelledby="ctaTitle">
+      <div class="cta-copy">
+        <h2 id="ctaTitle">Want one built for your space?</h2>
+        <p>I&rsquo;ll listen to your needs and send three sample playlists.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="rates.html">See rates</a>
+        <a class="btn btn-dark" href="rates.html#hire">Book a call</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">A to B Side &bull; Toronto</p>
+      <ul class="footer-links">
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a href="mailto:hello@example.com">Email</a></li>
+      </ul>
+    </div>
+    <p class="wrap attribution">Track info and playback powered by Spotify.</p>
+  </footer>
+
+  <!-- Spotify embed lives here; it drives real playback for tracks that have a Spotify URI. -->
+  <div class="spotify-embed-host" aria-hidden="true"><div id="spotifyEmbed"></div></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/placeholder-data.js"></script>
+  <script src="data/spotify-data.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>

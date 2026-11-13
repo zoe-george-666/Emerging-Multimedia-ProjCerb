@@ -1,0 +1,277 @@
+/* A to B Side Rule Set 1 Style Guide
+====================================================================================
+Colours & Gradients
+
+Main:
+Plum #4E182A oklch(0.3009 0.0832 2.89)
+Pink #D7366A oklch(0.5917 0.1986 6.67)
+Cream #FDFDD9 oklch(0.9849 0.0467 107.23)
+Mint #B2DDB0 oklch(0.8551 0.0762 143.74)
+White #FFFFFF oklch(1 0 0)
+====================================================================================
+Typography
+
+Body:
+rgba(78, 24, 42, 0.72) oklch(0.3009 0.0832 2.89 / 72%)
+====================================================================================
+Surfaces & Dividers
+
+Fill #FFFFFF at 52% (72% for nested/hover)
+Blur backdrop-filter: blur(20px)
+Edge 1px #FFFFFF at 85%
+Shadow 0 10 30 −12 plum 28%
+Radius 32 (section) · 24 (card) · 16 (art)
+Padding 48 section · 32 card
+====================================================================================
+Spacing, Radius & Grids
+
+*/
+/* Main ==================================================================================== */
+
+* { 
+font-family: "Space Mono", monospace;
+font-weight: 400;
+font-style: normal;
+margin: 0;
+}
+
+.space-mono-regular {
+font-family: "Space Mono", monospace;
+font-weight: 400;
+font-style: normal;
+}
+
+.space-mono-bold {
+font-family: "Space Mono", monospace;
+font-weight: 700;
+font-style: normal;
+}
+
+.space-mono-regular-italic {
+font-family: "Space Mono", monospace;
+font-weight: 400;
+font-style: italic;
+}
+
+.space-mono-bold-italic {
+font-family: "Space Mono", monospace;
+font-weight: 700;
+font-style: italic;
+}
+
+.display {
+font-size: 64px;
+line-height: 1;
+font-weight: 700;
+letter-spacing: -0.02em;
+}
+
+/* H1 Page title: 44 / 1.1 / 700 */
+h1, .h1 {
+font-size: 44px;
+line-height: 1.1;
+font-weight: 700;
+letter-spacing: -0.01em;
+color: oklch(0.3009 0.0832 2.89);
+}
+
+/* H2 Section: 32 / 1.2 / 700 */
+h2, .h2 {
+font-size: 32px;
+line-height: 1.2;
+font-weight: 700;
+color: oklch(0.3009 0.0832 2.89);
+}
+
+/* H3 Card title: 22 / 1.3 / 700 */
+h3, .h3 {
+font-size: 22px;
+line-height: 1.3;
+font-weight: 700;
+color: oklch(0.3009 0.0832 2.89);
+}
+
+/* Body L / Lede: 20 / 1.55 / 400 */
+.lede {
+font-size: 20px;
+line-height: 1.55;
+font-weight: 400;
+}
+
+/* Body: 16 / 1.6 / 400 */
+p, li, .body {
+font-size: 16px;
+line-height: 1.6;
+font-weight: 400;
+color: oklch(0.3009 0.0832 2.89 / 72%);
+}
+
+.thinHr {
+background-color: oklch(0.3009 0.0832 2.89 / 16%);
+height: 1px;
+border: none;
+}
+
+.strongHr {
+background-color: oklch(0.3009 0.0832 2.89 / 30%);
+height: 1px;
+border: none;
+grid-column: span 3;
+}
+
+.main {
+   background: #B2DDB0;
+   background: linear-gradient(180deg, rgba(178, 221, 176, 1) 0%, rgba(253, 253, 217, 1) 49%, rgba(215, 54, 106, 1) 100%);
+   display: grid;
+   grid-template-columns: 12;
+   justify-content: center;
+   padding: 48px; 
+}
+
+/* Header & Footer ==================================================================================== */
+#topHeader {
+background: rgba(255, 255, 255, 0.52);
+backdrop-filter: blur(20px);
+box-shadow: 0 10px 30px -12px oklch(0.35 0.11 355 / 0.28);
+min-height: 12vh;
+max-height: 15vh;
+width: 100%;
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;  
+}
+
+.leftHeader {
+display: flex;
+flex-direction: row;
+align-items: center;
+gap: 16px;
+}
+
+.rightHeader {
+display: flex;
+flex-direction: row;
+align-items: center;
+gap: 16px;
+}
+
+.album {
+border-radius: 16px;
+}
+
+button {
+   width: fit-content;
+   border-radius: 50px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   border: none;
+   padding: 5px;
+}
+
+/* Content ==================================================================================== */
+/* Multiple Components ================================================= */
+.section {
+   background: rgba(255, 255, 255, 0.52);
+   backdrop-filter: blur(20px);
+   box-shadow: 0 10px 30px -12px oklch(0.35 0.11 355 / 0.28);
+   border: 1px solid oklch(1 0 0);
+   border-radius: 32px; 
+}
+
+/* Main Page ================================================= */
+.sectionSample {
+max-width: 80vw;
+margin-top: 96px;
+}
+
+.sampleMediaPlayer {
+margin-top: 64px;
+padding: 48px;
+
+display: grid;
+grid-template-columns: 1fr 2fr;
+grid-template-rows: 3fr 1fr 1fr;
+}
+
+.albumOne {
+padding: 0px 48px 48px 48px;
+}
+
+.albumFrame1 {
+height: 300px;
+width: 300px;
+border: 1px solid oklch(1 0 0);
+border-radius: 16px;
+margin-bottom: 24px;
+}
+
+.button1{
+border-radius: 50px;
+background-color: oklch(0.3009 0.0832 2.89);
+color: oklch(0.9849 0.0467 107.23);
+height: 36px;
+width: fit-content;
+padding: 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+border: none;
+}
+
+.samplePlaylistList {
+display: flex;
+flex-direction: column;
+}
+
+.songList {
+display: flex;
+flex-direction: column;
+margin-top: 24px;
+justify-content: space-evenly;
+}
+
+li {
+padding: 24px 24px 24px 0;
+display: flex;
+}
+
+ul {
+list-style: none;
+padding-inline-start: 0;
+padding-left: 0;
+}
+
+.sampleMediaPlayerControls {
+display: flex;
+flex-direction: row;
+grid-column: span 3;
+}
+
+#featuredSongs {
+margin-top: 64px;
+}
+
+.songDeck {
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+   gap: 24px;
+}
+
+.songCards {
+margin-top: 64px;
+padding: 48px;
+display: flex;
+flex-direction: column;
+align-items: center;
+
+}
+
+.albumFrame2 {
+   height: 250px;
+   width: 250px;
+   border: 1px solid oklch(1 0 0);
+   border-radius: 16px;
+   margin-bottom: 48px;
+}

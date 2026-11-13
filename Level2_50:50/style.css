@@ -1,0 +1,557 @@
+/* =========================================================
+   1. DESIGN TOKENS
+   All colours from the style guide, written in OKLCH:
+   oklch(lightness chroma hue / alpha)
+   ========================================================= */
+:root {
+  /* Brand colours */
+  --pink:     oklch(59.2% 0.199 6.7);    /* #d7366a – accents, hovers, highlights */
+  --burgundy: oklch(30.1% 0.083 2.9);    /* #4e182a – text, dark buttons */
+  --cream:    oklch(98.5% 0.047 107.2);  /* #fdfdd9 – light buttons, glass tint */
+  --green:    oklch(85.5% 0.076 143.7);  /* #b2ddb0 – gradient, light hover */
+
+  /* Glass panels: cream at partial opacity, so the gradient shows through */
+  /* Glass: clear white (chroma 0 = no colour tint) at low opacity,
+     so the panel takes on whatever colour is behind it */
+  --glass-bg:        oklch(100% 0 0 / 0.15);
+  --glass-sheen:     oklch(100% 0 0 / 0.35);   /* brighter top-left reflection */
+  --glass-border:    oklch(100% 0 0 / 0.5);
+  --glass-highlight: oklch(100% 0 0 / 0.7);    /* bright top edge */
+  --glass-blur:      20px;
+
+  /* Thin divider lines */
+  --line: oklch(30.1% 0.083 2.9 / 0.25);
+
+  /* Shape & spacing */
+  --radius-card: 2rem;
+  --radius-pill: 999px;
+  --page-width:  75rem;   /* 1200px */
+  --page-pad:    clamp(1rem, 4vw, 3rem);
+
+  --font: "Space Mono", ui-monospace, monospace;
+}
+
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;   /* lets the footer sit at the bottom on short pages */
+  font-family: var(--font);
+  color: var(--burgundy);
+  line-height: 1.5;
+  background: var(--cream);
+}
+
+/* Full-page gradient, fixed behind everything.
+   Built from three soft colour "pools" over a cream base,
+   matching the gradient swatch in the style guide.
+   A fixed pseudo-element is used instead of
+   background-attachment: fixed, which is unreliable on mobile. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0% 0%,     var(--pink)     0%, transparent 45%),
+    /* burgundy kept small + 45% opacity so footer text stays readable */
+    radial-gradient(circle at 0% 100%,   oklch(30.1% 0.083 2.9 / 0.45) 0%, transparent 30%),
+    radial-gradient(circle at 100% 100%, var(--green)    0%, transparent 60%),
+    var(--cream);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 4rem var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;              /* space between page sections */
+}
+
+
+/* =========================================================
+   3. REUSABLE COMPONENTS
+   ========================================================= */
+
+/* Glass panel */
+.card {
+  /* Sheen fades from the top-left corner into the clear glass */
+  background: linear-gradient(135deg, var(--glass-sheen), var(--glass-bg) 50%);
+  /* saturate() makes the colours behind the glass a little richer */
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);  /* Safari */
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),        /* light catching the top edge */
+    inset 0 -1px 0 oklch(100% 0 0 / 0.15),       /* faint bottom edge */
+    0 8px 32px oklch(30.1% 0.083 2.9 / 0.15);    /* soft drop shadow */
+}
+
+/* Pill buttons (works on <a> and <button>) */
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.8em;
+  border: 1px solid var(--burgundy);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;   /* keeps "Hire Me" on one line */
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btnDark {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.btnDark:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.btnLight {
+  background: var(--cream);
+  color: var(--burgundy);
+}
+
+.btnLight:hover {
+  background: var(--green);
+}
+
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.5rem var(--page-pad);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--line);
+}
+
+.leftHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.leftHeader p {
+  font-size: 0.85rem;
+}
+
+/* Logo placeholder: dashed circle from the wireframe */
+.logo {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border: 1px dashed var(--burgundy);
+  border-radius: 50%;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rightHeader {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.rightHeader a:not(.btn) {
+  text-decoration: none;
+}
+
+/* Underline on hover, and on the current page */
+.rightHeader a:not(.btn):hover,
+.rightHeader a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+
+/* =========================================================
+   5. FOOTER
+   ========================================================= */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 2.5rem var(--page-pad);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.rightFooter {
+  display: flex;
+  gap: 3rem;
+}
+
+.rightFooter a {
+  text-underline-offset: 0.3em;
+}
+
+.rightFooter a:hover {
+  color: var(--pink);
+}
+
+
+/* =========================================================
+   6. SHARED PLAYER PARTS
+   ========================================================= */
+
+/* Square album-art placeholder */
+.mainAlbumFrame,
+.cardFrame {
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: oklch(100% 0 0 / 0.2);
+  overflow: hidden;   /* keeps a future <img> inside the rounded corners */
+}
+
+.controlButtons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Hidden holder for the icon <symbol>s at the top of the page */
+.iconSprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Round icon buttons (previous / play / pause / stop / next).
+   The SVG fill is "currentColor", so changing `color`
+   recolours the icon – that's how hover works. */
+.iconBtn {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--burgundy);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.iconBtn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.iconBtn:hover {
+  color: var(--pink);
+}
+
+.iconBtn:active {
+  transform: scale(0.92);   /* small "press" feedback */
+}
+
+.iconBtnSmall { width: 2.75rem; height: 2.75rem; }   /* previous / next */
+.iconBtnLarge { width: 3.75rem; height: 3.75rem; }   /* play / pause / stop */
+
+/* Progress bar.
+   --progress is a percentage (0%–100%). Right now it's 0%;
+   later JavaScript will update it while a song plays, which
+   moves both the pink fill and the round knob. */
+.progressBar {
+  --progress: 0%;
+  position: relative;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--pink) var(--progress),
+    var(--line) var(--progress)
+  );
+}
+
+.progressBar::after {      /* the knob */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--progress);
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--burgundy);
+  border-radius: 50%;
+  background: var(--cream);
+  transform: translate(-50%, -50%);
+}
+
+.trackTime {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   7. SAMPLE PLAYLISTS
+   ========================================================= */
+.samplePlaylists > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.intro {
+  max-width: 60ch;
+  font-size: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Two columns on top (album | playlist),
+   controls stretched across the bottom */
+.playlistPlayer {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  grid-template-areas:
+    "album    playlist"
+    "controls controls";
+  gap: 2.5rem 4rem;
+  padding: 3rem;
+}
+
+.mainAlbum {
+  grid-area: album;
+}
+
+.mainAlbum .btn {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.playlist {
+  grid-area: playlist;
+}
+
+.playlist h3 {
+  margin-bottom: 1rem;
+}
+
+.trackList {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style-position: inside;
+  border-top: 1px solid var(--line);
+}
+
+.trackList li {
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The controls' full-width line already sits under the last track */
+.trackList li:last-child {
+  border-bottom: none;
+}
+
+/* Highlighted row for the song that's playing.
+   JavaScript will add/remove this class later. */
+.trackList li.active {
+  background: oklch(59.2% 0.199 6.7 / 0.2);
+}
+
+.playlistControls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.playlistControls .progressBar {
+  flex: 1;
+  max-width: 24rem;
+}
+
+.playlistControls .trackTime {
+  margin-left: auto;
+  font-size: 1.75rem;
+}
+
+
+/* =========================================================
+   8. FEATURED SONGS
+   ========================================================= */
+.featuredSongs > h2 {
+  margin-bottom: 2rem;
+}
+
+/* As many 16rem+ columns as fit: 3 on desktop, fewer on smaller screens */
+.songCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.songCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1.75rem 2.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.songCard .cardFrame {
+  width: 60%;
+  margin-bottom: 1.5rem;
+}
+
+.songProgress {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.songProgress .progressBar {
+  flex: 1;
+}
+
+.songProgress .trackTime {
+  font-size: 0.75rem;
+}
+
+.songCard .controlButtons {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+/* Slightly smaller buttons on the song cards */
+.songCard .iconBtnSmall { width: 2.25rem; height: 2.25rem; }
+.songCard .iconBtnLarge { width: 3rem;    height: 3rem; }
+
+
+/* =========================================================
+   9. BUILT FOR YOU BANNER
+   ========================================================= */
+.builtForYou {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 3.5rem 4.5rem;
+}
+
+.builtForYouText p {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.builtForYouButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+
+/* =========================================================
+   10. SMALLER SCREENS
+   ========================================================= */
+@media (max-width: 50rem) {   /* 800px */
+  /* Stack the playlist player into one column */
+  .playlistPlayer {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "album"
+      "playlist"
+      "controls";
+    padding: 2rem 1.5rem;
+  }
+
+  .mainAlbumFrame {
+    max-width: 18rem;
+  }
+
+  .playlistControls {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  /* Progress bar gets its own full-width row under the buttons */
+  .playlistControls .progressBar {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .playlistControls .trackTime {
+    font-size: 1.25rem;
+  }
+
+  .builtForYou {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .rightHeader {
+    gap: 1rem;
+  }
+
+  .rightHeader .btn {
+    padding-inline: 1.2em;
+  }
+}
