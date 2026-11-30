@@ -1,0 +1,835 @@
+/* =========================================================
+   1. DESIGN TOKENS
+   All colours from the style guide, written in OKLCH:
+   oklch(lightness chroma hue / alpha)
+   ========================================================= */
+:root {
+  /* Brand colours */
+  --pink:     oklch(59.2% 0.199 6.7);    /* #d7366a – accents, hovers, highlights */
+  --burgundy: oklch(30.1% 0.083 2.9);    /* #4e182a – text, dark buttons */
+  --cream:    oklch(98.5% 0.047 107.2);  /* #fdfdd9 – light buttons, glass tint */
+  --green:    oklch(85.5% 0.076 143.7);  /* #b2ddb0 – gradient, light hover */
+
+  /* Glass panels: cream at partial opacity, so the gradient shows through */
+  /* Glass: clear white (chroma 0 = no colour tint) at low opacity,
+     so the panel takes on whatever colour is behind it */
+  --glass-bg:        oklch(100% 0 0 / 0.15);
+  --glass-sheen:     oklch(100% 0 0 / 0.35);   /* brighter top-left reflection */
+  --glass-border:    oklch(100% 0 0 / 0.5);
+  --glass-highlight: oklch(100% 0 0 / 0.7);    /* bright top edge */
+  --glass-blur:      20px;
+
+  /* Thin divider lines */
+  --line: oklch(30.1% 0.083 2.9 / 0.25);
+
+  /* Shape & spacing */
+  --radius-card: 2rem;
+  --radius-pill: 999px;
+  --page-width:  75rem;   /* 1200px */
+  --page-pad:    clamp(1rem, 4vw, 3rem);
+
+  --font: "Space Mono", ui-monospace, monospace;
+}
+
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;   /* lets the footer sit at the bottom on short pages */
+  font-family: var(--font);
+  color: var(--burgundy);
+  line-height: 1.5;
+  background: var(--cream);
+}
+
+/* Full-page gradient, fixed behind everything.
+   Built from three soft colour "pools" over a cream base,
+   matching the gradient swatch in the style guide.
+   A fixed pseudo-element is used instead of
+   background-attachment: fixed, which is unreliable on mobile. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0% 0%,     var(--pink)     0%, transparent 45%),
+    /* burgundy kept small + 45% opacity so footer text stays readable */
+    radial-gradient(circle at 0% 100%,   oklch(30.1% 0.083 2.9 / 0.45) 0%, transparent 30%),
+    radial-gradient(circle at 100% 100%, var(--green)    0%, transparent 60%),
+    var(--cream);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Smooth jump to on-page links like #hire (not for reduced-motion users) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 4rem var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;              /* space between page sections */
+}
+
+
+/* =========================================================
+   3. REUSABLE COMPONENTS
+   ========================================================= */
+
+/* Glass panel */
+.card {
+  /* Sheen fades from the top-left corner into the clear glass */
+  background: linear-gradient(135deg, var(--glass-sheen), var(--glass-bg) 50%);
+  /* saturate() makes the colours behind the glass a little richer */
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);  /* Safari */
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),        /* light catching the top edge */
+    inset 0 -1px 0 oklch(100% 0 0 / 0.15),       /* faint bottom edge */
+    0 8px 32px oklch(30.1% 0.083 2.9 / 0.15);    /* soft drop shadow */
+}
+
+/* Pill buttons (works on <a> and <button>) */
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.8em;
+  border: 1px solid var(--burgundy);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;   /* keeps "Hire Me" on one line */
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btnDark {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.btnDark:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.btnLight {
+  background: var(--cream);
+  color: var(--burgundy);
+}
+
+.btnLight:hover {
+  background: var(--green);
+}
+
+
+/* Hidden on screen but still read by screen readers */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fade-in on scroll (js/script.js adds .reveal, then .isVisible).
+   Uses `translate`, not `transform`, so it doesn't fight the rate cards' hover zoom. */
+.js .reveal {
+  opacity: 0;
+}
+
+.js .reveal.isVisible {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; translate: 0 1.5rem; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+/* =========================================================
+   4. HEADER
+   ========================================================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.5rem var(--page-pad);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--line);
+}
+
+.leftHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.leftHeader p {
+  font-size: 0.85rem;
+}
+
+/* Ticker: blinking cursor while the page name types out */
+.tickerText.isTyping::after {
+  content: "▌";
+  margin-left: 0.1em;
+  color: var(--pink);
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Logo: the burgundy, thicker-line version of the Pairings mark
+   (two side-by-side circles, so it's wider than it is tall) */
+.logo {
+  display: block;
+  height: 3rem;
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Site name links home but looks like a heading, not a link */
+.siteName {
+  text-decoration: none;
+}
+
+.siteName:hover {
+  color: var(--pink);
+}
+
+/* Logo link: no underline, slight fade on hover as a click cue */
+.logoLink {
+  display: block;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.logoLink:hover {
+  opacity: 0.7;
+}
+
+.rightHeader {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.rightHeader a:not(.btn) {
+  text-decoration: none;
+}
+
+/* Underline on hover, and on the current page */
+.rightHeader a:not(.btn):hover,
+.rightHeader a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+
+/* =========================================================
+   5. FOOTER
+   ========================================================= */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 2.5rem var(--page-pad);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.rightFooter {
+  display: flex;
+  gap: 3rem;
+}
+
+.rightFooter a {
+  text-underline-offset: 0.3em;
+}
+
+.rightFooter a:hover {
+  color: var(--pink);
+}
+
+
+/* =========================================================
+   6. SAMPLE PLAYLISTS
+   ========================================================= */
+.samplePlaylists > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.intro {
+  max-width: 60ch;
+  font-size: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Glass card framing the Spotify playlist player */
+.playlistPlayer {
+  padding: 3rem;
+}
+
+/* Spotify players (playlist + featured songs).
+   "Clear" look: the players use Spotify's dark theme (&theme=0 in each src),
+   and "screen" blending drops out the dark parts so the glass card shows
+   through while the light parts (art, text) stay. */
+.spotifyEmbed {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+  mix-blend-mode: screen;
+}
+
+
+/* =========================================================
+   7. FEATURED SONGS
+   ========================================================= */
+.featuredSongs > h2 {
+  margin-bottom: 2rem;
+}
+
+/* As many 16rem+ columns as fit: 3 on desktop, fewer on smaller screens */
+.songCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.songCard {
+  padding: 1.25rem;  /* even frame around the Spotify player */
+}
+
+
+/* =========================================================
+   8. BUILT FOR YOU BANNER
+   ========================================================= */
+.builtForYou {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 3.5rem 4.5rem;
+}
+
+.builtForYouText p {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.builtForYouButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+
+/* =========================================================
+   9. RATES PAGE
+   ========================================================= */
+
+/* --- Intro + How it works: text left, card right --- */
+.ratesTop {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+.ratesIntro h2 {
+  margin-bottom: 0.75rem;
+}
+
+.ratesIntro p {
+  max-width: 40ch;
+  font-size: 1.15rem;
+}
+
+.howItWorks {
+  padding: 2.5rem;
+}
+
+.howItWorks h3,
+.rateCards h3,
+.contactMe h3 {
+  font-size: 1rem;
+}
+
+.howItWorks ol {
+  margin: 1.5rem 0 0;
+  padding-left: 1.5em;
+  font-size: 0.9rem;
+}
+
+/* --- Rate cards: same auto-fit grid as the song cards --- */
+.rateCardRow,
+.testimonialRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.rateCardRow {
+  margin-top: 3.5rem;
+}
+
+.rateCards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.25rem 2rem;
+  font-size: 0.9rem;
+  transition: transform 0.25s ease;
+}
+
+/* Card grows a little on hover, and when its button has keyboard focus */
+.rateCards:hover,
+.rateCards:focus-within {
+  transform: scale(1.04);
+}
+
+/* Visitors who've asked their device for less motion don't get the zoom */
+@media (prefers-reduced-motion: reduce) {
+  .rateCards {
+    transition: none;
+  }
+
+  .rateCards:hover,
+  .rateCards:focus-within {
+    transform: none;
+  }
+}
+
+.price {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--pink);
+}
+
+/* Smaller "/month" after a price */
+.pricePer {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+/* margin-top: auto pushes the button to the bottom,
+   so all three buttons line up even though the text lengths differ */
+.rateCards .btn {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* --- Testimonials --- */
+.testimonials > h2 {
+  margin-bottom: 2rem;
+}
+
+.testimonialCards {
+  min-height: 9rem;
+  padding: 2.5rem 2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* --- Hire me: bio + FAQ left, form card right --- */
+.hireMe {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem 4rem;
+  align-items: start;
+  padding: 4.5rem;
+  scroll-margin-top: 2rem;   /* breathing room when "Hire Me" jumps here */
+}
+
+.bioFaq h2 {
+  margin-bottom: 2.5rem;
+}
+
+.bio {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.bio p {
+  font-size: 0.8rem;
+}
+
+/* Photo placeholder: same dashed circle as the logo */
+.bioPhoto {
+  width: 9rem;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border: 1px dashed var(--burgundy);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Drop the dashed placeholder outline once a real photo is in */
+.bioPhoto:has(img) {
+  border: none;
+}
+
+.bioPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* FAQ: <details> opens and closes on its own, no JavaScript needed */
+.faq {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  list-style: none;                 /* hide the default triangle */
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;                    /* hide the triangle in Safari */
+}
+
+.faq summary::after {
+  content: "+";
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq summary:hover {
+  color: var(--pink);
+}
+
+.faq details p {
+  padding: 0 0.5rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+/* --- Contact form --- */
+.contactMe {
+  padding: 2.5rem;
+}
+
+.contactMe h3 {
+  margin-bottom: 0.5rem;
+}
+
+.contactMe form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactMe label {
+  display: block;
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.contactMe input,
+.contactMe select,
+.contactMe textarea {
+  width: 100%;
+  padding: 0.75em 1em;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: oklch(100% 0 0 / 0.35);
+  color: var(--burgundy);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.contactMe input:focus,
+.contactMe select:focus,
+.contactMe textarea:focus {
+  border-color: var(--pink);
+}
+
+.contactMe textarea {
+  resize: vertical;
+}
+
+/* Tier dropdown flashes pink when a rate card button fills it in */
+.contactMe select.justFilled {
+  animation: filledFlash 1.2s ease-out;
+}
+
+@keyframes filledFlash {
+  from { background: oklch(59.2% 0.199 6.7 / 0.35); border-color: var(--pink); }
+}
+
+/* Form check messages (js/script.js adds these) */
+.contactMe [aria-invalid="true"] {
+  border-color: var(--pink);
+  border-width: 2px;
+}
+
+.fieldError {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fieldError::before {
+  content: "! ";
+  color: var(--pink);
+}
+
+.sendError {
+  margin-bottom: 1rem;
+}
+
+/* Thank-you that replaces the form after sending */
+.formThanks {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: oklch(100% 0 0 / 0.35);
+  animation: fadeUp 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formThanks,
+  .contactMe select.justFilled {
+    animation: none;
+  }
+}
+
+.formThanksTitle {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pink);
+}
+
+/* "What's it for" and "Tier" side by side */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formNote {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.contactMe button {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+}
+
+
+/* =========================================================
+   10. BLOG (PAIRING NOTES)
+   ========================================================= */
+.blogIntro h2 {
+  margin-bottom: 0.75rem;
+}
+
+.blogIntro .intro {
+  margin-bottom: 0;
+}
+
+/* --- Latest post: Spotify player on the left, blurb on the right --- */
+.currentlyListening {
+  display: grid;
+  grid-template-columns: 20rem 1fr;
+  gap: 2rem 5rem;
+  align-items: center;
+  padding: 3.5rem 5rem;
+}
+
+.postText {
+  max-width: 45ch;
+  font-size: 1.25rem;
+}
+
+/* --- Older posts (left) + Recently playing (right) --- */
+.blogGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.postCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 2rem;
+}
+
+/* Short write-up under each post's Spotify player */
+.postBlurb {
+  max-width: 45ch;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.postCard a {
+  font-size: 1.25rem;
+  text-underline-offset: 0.3em;
+}
+
+.postCard a:hover {
+  color: var(--pink);
+}
+
+.loadMore {
+  align-self: center;
+}
+
+.recentlyPlaying {
+  padding: 3rem;
+}
+
+.recentlyPlaying h3 {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+
+/* =========================================================
+   11. SMALLER SCREENS
+   ========================================================= */
+@media (max-width: 50rem) {   /* 800px */
+  /* Blog: stack everything into one column */
+  .currentlyListening,
+  .blogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .currentlyListening {
+    justify-items: center;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+
+  .recentlyPlaying {
+    padding: 2rem 1.5rem;
+  }
+
+  /* Rates page: stack the two-column areas */
+  .ratesTop,
+  .hireMe {
+    grid-template-columns: 1fr;
+  }
+
+  .hireMe {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .contactMe {
+    padding: 2rem 1.5rem;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Photo above the bio text, so the text isn't squeezed */
+  .bio {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  /* Thinner frame around the playlist player */
+  .playlistPlayer {
+    padding: 2rem 1.5rem;
+  }
+
+  .builtForYou {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .rightHeader {
+    gap: 1rem;
+  }
+
+  .rightHeader .btn {
+    padding-inline: 1.2em;
+  }
+}

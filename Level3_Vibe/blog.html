@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasting Notes · Pairings</title>
+  <meta name="description" content="Tasting Notes: what I’m listening to, and what it pairs with. Every post comes with a song.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#4e182a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blog.css">
+</head>
+<body class="page-blog">
+
+  <!-- Icon sprite (same as the Playlists page) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-prev" viewBox="0 0 59.82 59.82"><path d="M29.91,0c16.52,0,29.91,13.39,29.91,29.91s-13.39,29.91-29.91,29.91S0,46.43,0,29.91,13.39,0,29.91,0ZM19.96,18.95v21.91h3.41v-9.7l16.48,9.51v-21.46l-16.48,9.51v-9.79h-3.41Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 59.82 59.82"><path d="M29.91,0C13.39,0,0,13.39,0,29.91s13.39,29.91,29.91,29.91,29.91-13.39,29.91-29.91S46.43,0,29.91,0ZM39.85,18.95v21.91h-3.41v-9.7l-16.48,9.51v-21.46l16.48,9.51v-9.79h3.41Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 80.15 80.15"><path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM38.42,54.71h-7.67v-29.27h7.67v29.27ZM49.39,54.71h-7.67v-29.27h7.67v29.27Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 80.15 80.15"><path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM29.24,57.2V22.95l29.67,17.13-29.67,17.13Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Pairings, home">
+        <svg class="brand-mark" viewBox="20 240 1040 600" aria-hidden="true" focusable="false">
+          <g class="bm-rec"><circle class="bm-outer" cx="319.49" cy="540" r="295.94"/><circle class="bm-groove" cx="319.49" cy="540" r="169.72"/></g>
+          <g class="bm-rec bm-rec-b"><circle class="bm-outer" cx="760.51" cy="540" r="295.94"/><circle class="bm-groove" cx="760.51" cy="540" r="169.72"/></g>
+        </svg>
+        <span class="brand-name">Pairings</span>
+      </a>
+
+      <p class="now-ticker" aria-live="polite">
+        <span class="now-label">Currently Playing:</span>
+        <span class="ticker-window"><span class="ticker-text" id="tickerText">Tasting Notes</span></span>
+      </p>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Playlists</a>
+        <a href="rates.html">Rates</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a class="btn btn-dark btn-sm" href="rates.html#hire">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="intro">
+      <h1>Tasting Notes</h1>
+      <p class="lede">What I&rsquo;m listening to, and what it pairs with.</p>
+    </section>
+
+    <!-- Latest post -->
+    <section class="glass tint-plum hero-post" id="heroPost" aria-label="Latest post"></section>
+
+    <div class="blog-grid">
+      <!-- Older posts -->
+      <section class="posts" aria-labelledby="postsTitle">
+        <div class="posts-head">
+          <h2 class="sr-only" id="postsTitle">More posts</h2>
+          <div class="filter-chips" id="filterChips" role="group" aria-label="Filter posts by tag"></div>
+        </div>
+        <div class="post-list" id="postList"></div>
+        <button class="btn btn-light load-more" id="loadMore" type="button">Load older posts</button>
+      </section>
+
+      <!-- Recently playing -->
+      <aside class="glass recent" aria-labelledby="recentTitle" data-scope="recent">
+        <h2 class="card-kicker" id="recentTitle">Recently playing</h2>
+
+        <div class="np">
+          <div class="art np-art" id="npArt"></div>
+          <div class="np-info">
+            <span class="pill pill-dark" id="npPill">Press play</span>
+            <p class="np-name" id="npName"></p>
+            <p class="np-artist" id="npArtist"></p>
+            <p class="np-from" id="npFrom"></p>
+          </div>
+        </div>
+
+        <div class="np-progress">
+          <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" data-role="seek">
+          <p class="time time-sm"><span data-role="cur">00:00</span> / <span data-role="dur">00:00</span></p>
+        </div>
+        <div class="controls" role="group" aria-label="Player controls">
+          <button class="ctl" data-action="prev" aria-label="Previous track"><svg><use href="#i-prev"/></svg></button>
+          <button class="ctl ctl-lg" data-action="play" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+          <button class="ctl ctl-lg" data-action="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+          <button class="ctl" data-action="next" aria-label="Next track"><svg><use href="#i-next"/></svg></button>
+        </div>
+
+        <ol class="tracklist recent-list" id="recentList"></ol>
+      </aside>
+    </div>
+
+    <!-- CTA -->
+    <section class="glass tint-plum cta" aria-labelledby="ctaTitle">
+      <div class="cta-copy">
+        <h2 id="ctaTitle">Like what you&rsquo;re hearing?</h2>
+        <p>I&rsquo;ll build a set like this for your space.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="index.html">Sample playlists</a>
+        <a class="btn btn-dark" href="rates.html#hire">Hire me</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full post reader -->
+  <dialog class="post-dialog" id="postDialog" aria-labelledby="pdTitle">
+    <form method="dialog" class="pd-close-form">
+      <button class="pd-close" aria-label="Close post">&times;</button>
+    </form>
+    <article class="pd-body" id="pdBody"></article>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Pairings &bull; Toronto</p>
+      <ul class="footer-links">
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a href="mailto:hello@example.com">Email</a></li>
+      </ul>
+    </div>
+    <p class="wrap attribution">Track info and playback powered by Spotify.</p>
+  </footer>
+
+  <div class="spotify-embed-host" aria-label="Spotify player"><div id="spotifyEmbed"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/blog-data.js"></script>
+  <script src="data/blog-spotify-data.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/blog.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | A to B Side | Playlists</title>
+    <title>Home | Pairings | Playlists</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,115 +12,39 @@
 <body>
     <div id="topHeader">
             <div class="leftHeader">
-                <img src="" alt="logo"> <!-- Render logo as svg-->
-                <h1>A to B Side</h1> <!--svg as well?-->
+                <a href="index.html"><img src="PairingsLogo.svg" alt="Pairings home" class="logo"></a> <!-- Render logo as svg-->
+                <h1><a href="index.html">Pairings</a></h1> <!--svg as well?-->
                 <div class="currentlyPlaying"><p>Currently Playing:</p><div class="page-id"></div></div> <!--How to pull info from one point in the file to another-->
             </div>
-            <div class="rightHeader">
-                <h2>Playlists</h2> <!-- automatically underline whichever page currently on-->
-                <h2>Rates</h2>
-                <h2>Blog</h2>
-                <button><h2>Hire Me</h2></button> <!--link button to other page-->
-            </div>
+            <nav class="rightHeader">
+                <a href="index.html" aria-current="page"><h2>Playlists</h2></a> <!-- automatically underline whichever page currently on-->
+                <a href="rates.html"><h2>Rates</h2></a>
+                <a href="blog.html"><h2>Blog</h2></a>
+                <a href="rates.html#hireMe" class="hireMeButton"><h2>Hire Me</h2></a>
+            </nav>
         </div>
     <div class="main">
         <div class="sectionSample">
             <h1>Sample Playlists</h1>
             <h2>Press play. These are the playlists I've built so far, so you can hear the work instead of reading about it.</h2>
             <div class="sampleMediaPlayer section">
-                <div class="albumOne">
-                    <div class="albumFrame1"><img src="./SVG/placeholder.svg" alt="Placeholder image" class="album"></div>
-                    <button class="button1">Now Playing</button> <!-- is this going to be a button and if so should it contain a pop up of song info?-->
-                </div>
-                <div id="samplePlaylistList">
-                    <h1>Insert Title here</h1>
-                    <p>Playlist description with number of tracks, genre tags, mood tags. Details of who it's for and why it works.</p>
-                    <div class="songList">
-                        <ul>
-                            <hr class="thinHr">
-                            <li>Song name, artist name, length of song</li> <!--break it down further into seprate boxes-->
-                            <hr class="thinHr">
-                            <li>Song name, artist name, length of song</li>
-                            <hr class="thinHr">
-                            <li>Song name, artist name, length of song</li>
-                            <hr class="thinHr">
-                            <li>Song name, artist name, length of song</li>
-                            <hr class="thinHr">
-                            <li>Song name, artist name, length of song</li>
-                        </ul>
-                    </div>
-                </div>
-                <hr class="strongHr">
-                <div class="sampleMediaPlayerControls">
-                    <div class="smpButtons"> <!-- play/pause buttons-->
-                        <img src="" alt="">
-                        <img src="" alt="">
-                        <img src="" alt="">
-                        <img src="" alt="">
-                    </div>
-                    <div class="smpProgressBar">
-                        <!-- insert progress bar-->
-                    </div>
-                    <div class="smpSongLength">
-                        <!-- insert song length-->
-                    </div>
-                </div>
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2sJyJu84vd3JVomRGq3H3r?utm_source=generator&theme=0&si=818a3a4357744f3f" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe> 
             </div>
         </div>
-    
         <div>
             <div id="featuredSongs">
                 <h1>Featured Songs</h1>
                 <div class="songDeck">
                     <div class="songCards section">
-                        <div class="albumFrame2">
-                            <img src="./SVG/placeholder.svg" alt="Placeholder image" class="album">
-                        </div>
-                        <h4>song name</h4><br><h4>artist name</h4>
-                        <div class="scProgressLength">
-                            <div class="scProgressbar"><!-- insert progress bar--></div>
-                            <div class="scSongLength"><!-- insert song length--></div>
-                        </div>
-                        <div class="scControls">
-                            <img src="" alt=""> <!-- play/pause buttons-->
-                            <img src="" alt="">
-                            <img src="" alt="">
-                            <img src="" alt="">
-                        </div>
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4VY9yQMuC8izfcybXmhYOY?utm_source=generator&theme=0&si=18dfdd3fa63c4ede" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                     </div>
                     <div class="songCards section">
-                        <div class="albumFrame2">
-                            <img src="./SVG/placeholder.svg" alt="Placeholder image" class="album">
-                        </div>
-                        <h4>song name</h4><br><h4>artist name</h4>
-                        <div class="scProgressLength">
-                            <div class="scProgressbar"><!-- insert progress bar--></div>
-                            <div class="scSongLength"><!-- insert song length--></div>
-                        </div>
-                        <div class="scControls">
-                            <img src="" alt=""> <!-- play/pause buttons-->
-                            <img src="" alt="">
-                            <img src="" alt="">
-                            <img src="" alt="">
-                        </div>
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7rU9Lk1rF17EeQnr4clnm6?utm_source=generator&theme=0&si=61066cb2ac29421a" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                     </div>
                     <div class="songCards section">
-                        <div class="albumFrame2">
-                            <img src="./SVG/placeholder.svg" alt="Placeholder image" class="album">
-                        </div>
-                        <h4>song name</h4><br><h4>artist name</h4>
-                        <div class="scProgressLength">
-                            <div class="scProgressbar"><!-- insert progress bar--></div>
-                            <div class="scSongLength"><!-- insert song length--></div>
-                        </div>
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3ny55ZJcTqFLIcuXPzOpBF?utm_source=generator&theme=0&si=e5bf22204e8f4793" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
-                    <div class="scControls">
-                        <img src="" alt=""> <!-- play/pause buttons-->
-                        <img src="" alt="">
-                        <img src="" alt="">
-                        <img src="" alt="">
-                    </div>
-                </div>
+            </div>
             </div>
 
             <div class="builtForYou section">
@@ -128,19 +52,21 @@
                     <h1>Want one built for your space?</h1>
                     <h3>I'll listen to your needs and send three sample playlists.</h3>
                 </div>
-                <button>See Rates</button> <!-- Second button style-->
-                <button>Book a call</button><!-- First button style-->
+                <div class="bfyButtons">
+                    <a href="rates.html" class="tierButton">See Rates</a>
+                    <a href="rates.html#hireMe" class="tierButton tierButtonDark">Book a call</a>
+                </div>
             </div>
         </div>
     </div>
     <div id="bottomFooter">
         <div class="leftFooter">
-            <h2>A to B Side • Toronto</h2>
+            <h2>Pairings • Toronto</h2>
         </div>
         <div class="rightFooter">
             <h2>Instagram</h2>
-            <h2>Spotify</h2>
-            <h2>Email</h2>
+            <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener"><h2>Spotify</h2></a>
+            <a href="mailto:zoe.e.george@icloud.com"><h2>Email</h2></a>
         </div>
     </div>
     

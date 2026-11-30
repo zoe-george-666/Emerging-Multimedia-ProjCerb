@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pairings – Rates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="leftHeader">
+      <a href="index.html" class="logoLink"><img class="logo" src="images/PairingsLogoHeader.svg" alt="Pairings home"></a> <!-- logo links back to the home page -->
+      <h1><a href="index.html" class="siteName">Pairings</a></h1>
+      <p>Currently Playing: Rates</p>
+    </div>
+    <nav class="rightHeader">
+      <a href="index.html">Playlists</a>
+      <a href="rates.html" aria-current="page">Rates</a>
+      <a href="blog.html">Blog</a>
+      <a href="rates.html#hire" class="btn btnDark">Hire Me</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="ratesSection">
+      <div class="ratesTop">
+        <div class="ratesIntro">
+          <h2>Rates</h2>
+          <p>One person, one space at a time. I build music for your space, then I listen to how it lands and change what doesn't.</p>
+        </div>
+        <div class="howItWorks card">
+          <h3>How It Works</h3>
+          <ol>
+            <li><strong>Listen.</strong> I visit or call, and learn the rooms, the menu, the crowd.</li>
+            <li><strong>Build.</strong> I send playlists for each part of your day or week.</li>
+            <li><strong>Adjust.</strong> I check in and change what isn't working.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rateCardRow">
+        <article class="rateCards card">
+          <h3>The Start Up</h3>
+          <p class="price">$350</p>
+          <p>Launching a new space? Don't really know the vibe just yet? I got you. We go over what your intentions are for the space and I build you a foundations playlist. This includes one round of changes.</p>
+          <a href="#hire" class="btn btnLight" data-tier="The Start Up">Ask about The Start Up</a>
+        </article>
+        <article class="rateCards card">
+          <h3>Residency</h3>
+          <p class="price">$220<span class="pricePer">/month</span></p>
+          <p>A set for each service or day, depending on your needs. Refreshes every month.</p>
+          <a href="#hire" class="btn btnDark" data-tier="Residency">Book a call</a>
+        </article>
+        <article class="rateCards card">
+          <h3>The Night</h3>
+          <p class="price">$150</p>
+          <p>Just need me for a one time event? No problem. Timed to the run of your event. Requests and no-gos honoured.</p>
+          <a href="#hire" class="btn btnLight" data-tier="The Night">Ask about The Night</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <h2>What clients have to say</h2>
+      <div class="testimonialRow">
+        <article class="testimonialCards card">
+          <p>Name • Role • Company</p>
+        </article>
+        <article class="testimonialCards card">
+          <p>Name • Role • Company</p>
+        </article>
+        <article class="testimonialCards card">
+          <p>Name • Role • Company</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hire" class="hireMe card">
+      <div class="bioFaq">
+        <h2>Hire me</h2>
+        <div class="bio">
+          <div class="bioPhoto"><img src="images/ZGself.jpg" alt="Zoë George"></div>
+          <p>I’m Zoë. I’ve worked in the service industry for the last 11 years, and I’ve been curating music since 2021. I understand that the music in a space can make or break the moment. Allow me to take the floor and provide another exceptional service.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Do you need a Spotify account?</summary>
+            <p>No, you do not need a Spotify account. I use it as a tool for finding music and for sharing my samples with others. It helps to have one, but if you don&rsquo;t, that&rsquo;s okay too.</p>
+          </details>
+          <details>
+            <summary>What areas do you cover?</summary>
+            <p>Toronto and the GTA in person. Anywhere else by video call, with a listening walk-through over the phone.</p>
+          </details>
+          <details>
+            <summary>Is music licensing included?</summary>
+            <p>No, but I recommend using Soundtrack to cover your bases. They offer a great setup for hospitality, where we can upload all the music worry-free. <a href="https://www.soundtrack.io/how-it-works/" target="_blank" rel="noopener">Find out more about Soundtrack here</a>.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="contactMe card">
+        <h3>Tell me about your space</h3>
+        <!-- action="#" is a placeholder: replace it with your form service URL
+             (e.g. Formspree), or the form won't actually send anywhere -->
+        <form action="#" method="post" novalidate> <!-- novalidate: js/script.js shows friendlier error messages -->
+          <label for="name">Name</label>
+          <input type="text" id="name" name="user_name" autocomplete="name" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="user_email" autocomplete="email" required>
+
+          <div class="formRow">
+            <div>
+              <label for="what">What's it for</label>
+              <input type="text" id="what" name="what">
+            </div>
+            <div>
+              <label for="tier">Tier</label>
+              <select id="tier" name="tier">
+                <option value="">Not sure yet</option>
+                <option>The Start Up</option>
+                <option>Residency</option>
+                <option>The Night</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="spaceCrowdHours">The space, the crowd, the hours</label>
+          <textarea id="spaceCrowdHours" name="space_crowd_hours" rows="5"></textarea>
+
+          <p class="formNote">A few sentences is plenty. I reply within two business days.</p>
+          <button type="submit" class="btn btnDark">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="leftFooter">Pairings • Toronto</p>
+    <div class="rightFooter">
+      <a href="#">Instagram</a> <!-- add Instagram URL -->
+      <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener">Spotify</a>
+      <a href="mailto:zoe.e.george@icloud.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

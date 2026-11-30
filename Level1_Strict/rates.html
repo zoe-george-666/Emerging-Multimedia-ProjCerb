@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rates | Pairings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header ============================================================ -->
+    <div id="topHeader">
+        <div class="leftHeader">
+            <a href="index.html"><img src="PairingsLogo.svg" alt="Pairings home" class="logo"></a>
+            <h1><a href="index.html">Pairings</a></h1>
+            <div class="currentlyPlaying"><p>Currently Playing:</p><div class="page-id"><p>Rates</p></div></div>
+        </div>
+        <nav class="rightHeader">
+            <a href="index.html"><h2>Playlists</h2></a>
+            <a href="rates.html" aria-current="page"><h2>Rates</h2></a>
+            <a href="blog.html"><h2>Blog</h2></a>
+            <a href="rates.html#hireMe" class="hireMeButton"><h2>Hire Me</h2></a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <!-- Intro + How it works ========================================== -->
+        <div class="ratesIntro">
+            <div class="ratesIntroText">
+                <h1>Rates</h1>
+                <p class="lede">One person, one space at a time. I build music for your space, then I listen to how it lands and change what doesn't.</p>
+            </div>
+            <div class="howItWorks section">
+                <h3>How it works</h3>
+                <ol>
+                    <li><strong>Listen.</strong> I visit or call, and learn the rooms, the menu, the crowd.</li>
+                    <li><strong>Build.</strong> I send playlists for each part of your day or week.</li>
+                    <li><strong>Adjust.</strong> I check in and change what isn't working</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Pricing tiers ================================================= -->
+        <div class="tierDeck">
+            <div class="tierCard section">
+                <h3>The Start Up</h3>
+                <p class="tierPrice">$$</p>
+                <p>Launching a new space? Don't really know the vibe just yet? I got you. We go over what your intentions are for the space and I build you a foundations playlist. This includes one round of changes.</p>
+                <a href="#hireMe" class="tierButton">Ask about The Start Up</a>
+            </div>
+            <div class="tierCard section">
+                <h3>Residency</h3>
+                <p class="tierPrice">$$</p>
+                <p>A set for each service or day, depending on your needs. Refreshes every month.</p>
+                <a href="#hireMe" class="tierButton tierButtonDark">Book a call</a>
+            </div>
+            <div class="tierCard section">
+                <h3>The Night</h3>
+                <p class="tierPrice">$$</p>
+                <p>Just need me for a one time event? No problem. Timed to the run of your event. Requests and no-gos honoured.</p>
+                <a href="#hireMe" class="tierButton">Ask about The Night</a>
+            </div>
+        </div>
+
+        <!-- Testimonials ================================================== -->
+        <div id="testimonials">
+            <h1>What clients have to say</h1>
+            <div class="testimonialDeck">
+                <div class="testimonialCard section">
+                    <h4>Name • Role • Company</h4>
+                </div>
+                <div class="testimonialCard section">
+                    <h4>Name • Role • Company</h4>
+                </div>
+                <div class="testimonialCard section">
+                    <h4>Name • Role • Company</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hire me ======================================================= -->
+        <div id="hireMe" class="section">
+            <div class="hireMeLeft">
+                <h1>Hire me</h1>
+                <div class="aboutMe">
+                    <img src="ZGself.jpg" alt="Portrait of Zoë" class="aboutPhoto">
+                    <p>I'm Zoë. I've worked in the service industry for the last 11 years, and I've been curating music since 2021. I understand that the music in a space can make or break the moment. Allow me to take the floor and provide another exceptional service.</p>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>Do you need a Spotify account?</summary>
+                        <p>Answer coming soon.</p>
+                    </details>
+                    <details>
+                        <summary>What areas do you cover?</summary>
+                        <p>Answer coming soon.</p>
+                    </details>
+                    <details>
+                        <summary>Is music licensing included?</summary>
+                        <p>Answer coming soon.</p>
+                    </details>
+                </div>
+            </div>
+
+            <form class="hireMeForm section">
+                <h3>Tell me about your space</h3>
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <div class="formRow">
+                    <div class="formField">
+                        <label for="purpose">What's it for</label>
+                        <input type="text" id="purpose" name="purpose">
+                    </div>
+                    <div class="formField">
+                        <label for="tier">Tier</label>
+                        <select id="tier" name="tier">
+                            <option value="startUp">The Start Up</option>
+                            <option value="residency">Residency</option>
+                            <option value="night">The Night</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="details">The space, the crowd, the hours</label>
+                <textarea id="details" name="details" rows="5"></textarea>
+                <p class="formNote">A few sentences is plenty. I reply within two days.</p>
+
+                <button type="button" class="button1">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer ============================================================ -->
+    <div id="bottomFooter">
+        <div class="leftFooter">
+            <h2>Pairings • Toronto</h2>
+        </div>
+        <div class="rightFooter">
+            <h2>Instagram</h2>
+            <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener"><h2>Spotify</h2></a>
+            <a href="mailto:zoe.e.george@icloud.com"><h2>Email</h2></a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

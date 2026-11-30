@@ -1,5 +1,5 @@
 /* ==========================================================================
-   A to B Side: global styles
+   Pairings: global styles
    Palette + type from Style Guide WIP
    ========================================================================== */
 
@@ -14,6 +14,8 @@
   --glass: rgba(253, 253, 217, 0.58);
   --glass-strong: rgba(253, 253, 217, 0.78);
   --glass-border: rgba(255, 255, 255, 0.65);
+  --tint-green: rgba(178, 221, 176, 0.72);
+  --tint-pink: rgba(240, 176, 196, 0.62);
   --shadow: 0 18px 50px -20px rgba(78, 24, 42, 0.45);
 
   --radius-lg: 32px;
@@ -37,13 +39,12 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex; flex-direction: column;
-  /* Brand gradient (style guide swatch): pink top-left, cream centre, green right, plum at the foot */
+  /* Brand gradient (style guide swatch): blush at the top, a little cream, then green and back to blush */
   background:
-    radial-gradient(70vw 60vh at 0% 0%, rgba(215, 54, 106, 0.55), transparent 70%),
-    radial-gradient(60vw 70vh at 100% 55%, rgba(178, 221, 176, 0.85), transparent 70%),
-    radial-gradient(70vw 50vh at 10% 100%, rgba(215, 54, 106, 0.35), transparent 70%),
-    radial-gradient(60vw 60vh at 85% 0%, rgba(253, 253, 217, 1), transparent 70%),
-    var(--cream);
+    radial-gradient(60vw 55vh at 0% 0%, rgba(215, 54, 106, 0.5), transparent 70%),
+    radial-gradient(55vw 65vh at 100% 30%, rgba(178, 221, 176, 0.95), transparent 70%),
+    radial-gradient(60vw 60vh at 0% 70%, rgba(215, 54, 106, 0.3), transparent 70%),
+    linear-gradient(180deg, #f8dde3 0%, #fbf3dc 20%, #e2f0d6 55%, #f5d6de 100%);
   position: relative;
 }
 
@@ -82,6 +83,10 @@ h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.02em; font-weight: 
 
 main { flex: 1 0 auto; }
 
+/* Shared bits used by more than one page */
+.card-kicker { font-size: .95rem; font-weight: 700; letter-spacing: 0; }
+.btn[hidden] { display: none; }
+
 /* ---------- Glass ---------- */
 .glass {
   background: var(--glass);
@@ -91,6 +96,29 @@ main { flex: 1 0 auto; }
   -webkit-backdrop-filter: blur(22px) saturate(1.2);
   backdrop-filter: blur(22px) saturate(1.2);
 }
+
+/* Colour surfaces, so not every card is cream */
+.tint-green {
+  background: radial-gradient(90% 70% at 100% 0%, rgba(253, 253, 217, .45), transparent 70%), var(--tint-green);
+}
+.tint-pink {
+  background: radial-gradient(90% 70% at 0% 100%, rgba(253, 253, 217, .4), transparent 70%), var(--tint-pink);
+}
+.tint-plum {
+  --line: rgba(253, 253, 217, .25);
+  color: var(--cream);
+  border-color: rgba(253, 253, 217, .18);
+  box-shadow: 0 24px 60px -22px rgba(78, 24, 42, .8);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(215, 54, 106, .7), transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, rgba(178, 221, 176, .3), transparent 70%),
+    var(--plum);
+}
+.tint-plum .btn-dark, .site-header .btn-dark { background: var(--pink); border-color: var(--pink); color: var(--cream); }
+.tint-plum .btn-light { border-color: var(--cream); }
+.tint-plum .btn:hover, .site-header .btn:hover { box-shadow: 0 4px 0 var(--green); }
+.tint-plum .pill-dark { background: var(--pink); }
+.tint-plum a:not(.btn):hover { color: var(--green); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -129,10 +157,11 @@ main { flex: 1 0 auto; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(253, 253, 217, 0.7);
+  background: rgba(78, 24, 42, 0.92);
+  color: var(--cream);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(253, 253, 217, .12);
 }
 .header-inner {
   display: flex; align-items: center; gap: 1.5rem;
@@ -141,16 +170,18 @@ main { flex: 1 0 auto; }
 .brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; flex-shrink: 0; }
 .brand-name { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; }
 
-.mini-vinyl {
-  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
-  background:
-    radial-gradient(circle, var(--cream) 0 7%, var(--pink) 7.5% 30%, transparent 31%),
-    repeating-radial-gradient(circle, #2a0d17 0 1.5px, var(--plum) 1.5px 3px);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 4px 12px -4px rgba(78,24,42,.6);
-  animation: spin 2.4s linear infinite;
-  animation-play-state: paused;
+/* Pairings mark: two records side by side (from PairingsLogo.svg). They spin while music plays. */
+.brand-mark { width: clamp(84px, 9vw, 100px); height: auto; flex-shrink: 0; overflow: visible; }
+.brand-mark circle { fill: none; stroke: currentColor; stroke-width: 20; stroke-miterlimit: 10; }
+.brand-mark .bm-groove { stroke-width: 32; stroke-dasharray: 14 10; }
+.bm-rec {
+  transform-box: fill-box; transform-origin: center;
+  animation: spin 3s linear infinite; animation-play-state: paused;
 }
-body.is-playing .mini-vinyl { animation-play-state: running; }
+.bm-rec-b { animation-direction: reverse; }
+body.is-playing .brand-mark .bm-rec,
+.brand-mark.is-spinning .bm-rec { animation-play-state: running; }
+.brand:hover .bm-rec { animation-play-state: running; }
 
 .now-ticker {
   margin: 0; display: flex; align-items: center; gap: .5em;
@@ -178,7 +209,7 @@ body.is-playing .mini-vinyl { animation-play-state: running; }
 .nav-toggle {
   display: none; margin-left: auto;
   width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--plum); background: var(--cream); cursor: pointer;
+  border: 1px solid var(--cream); background: var(--cream); cursor: pointer;
   position: relative;
 }
 .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
@@ -425,9 +456,6 @@ body.is-playing .mini-vinyl { animation-play-state: running; }
   margin: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(4rem, 9vw, 7rem);
   padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4.5rem);
   display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-  background:
-    radial-gradient(80% 140% at 100% 100%, rgba(178,221,176,.6), transparent 60%),
-    var(--glass);
 }
 .cta h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); }
 .cta p { margin: .5rem 0 0; font-weight: 700; font-size: .9rem; }
@@ -449,8 +477,27 @@ body.is-playing .mini-vinyl { animation-play-state: running; }
    Kept rendered (the iFrame API needs it in the DOM) but tucked off-screen;
    our own controls drive it. */
 .spotify-embed-host {
-  position: fixed; left: -9999px; bottom: 0; width: 300px; height: 80px;
-  overflow: hidden; pointer-events: none;
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 110;
+  width: min(320px, calc(100vw - 2rem)); height: 80px;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  transform: translateY(calc(100% + 2rem)); visibility: hidden;
+  transition: transform .4s var(--ease), visibility 0s linear .4s;
+}
+.spotify-embed-host iframe { display: block; border: 0; }
+body.has-embed .spotify-embed-host {
+  transform: none; visibility: visible;
+  transition: transform .4s var(--ease), visibility 0s;
+}
+body.has-embed { padding-bottom: 100px; }
+body.has-embed .toast { bottom: calc(80px + 2.5rem); }
+body.embed-nudge .spotify-embed-host { animation: embed-nudge 1.2s ease-in-out infinite; }
+@keyframes embed-nudge {
+  0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 0 var(--pink); }
+  50%      { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 6px var(--pink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.embed-nudge .spotify-embed-host { animation: none; outline: 4px solid var(--pink); }
 }
 
 /* ---------- Toast ---------- */
@@ -480,8 +527,8 @@ body.is-playing .mini-vinyl { animation-play-state: running; }
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: flex-start; gap: 1.1rem;
     padding: 1.5rem 1.25rem 2rem;
-    background: rgba(253, 253, 217, .96);
-    border-bottom: 1px solid var(--line);
+    background: rgba(78, 24, 42, .98);
+    border-bottom: 1px solid rgba(253, 253, 217, .12);
     transform: translateY(-8px); opacity: 0; visibility: hidden;
     transition: opacity .25s, transform .25s var(--ease), visibility .25s;
   }

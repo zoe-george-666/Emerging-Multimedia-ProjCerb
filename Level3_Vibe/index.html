@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sample Playlists · A to B Side</title>
-  <meta name="description" content="A to B Side builds music for your space. Press play on sample playlists built for cafés, bars and shops.">
+  <title>Sample Playlists · Pairings</title>
+  <meta name="description" content="Pairings builds music for your space. Press play on sample playlists built for cafés, bars and shops.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#4e182a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,9 +26,12 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="A to B Side, home">
-        <span class="mini-vinyl" aria-hidden="true"></span>
-        <span class="brand-name">A to B Side</span>
+      <a class="brand" href="index.html" aria-label="Pairings, home">
+        <svg class="brand-mark" viewBox="20 240 1040 600" aria-hidden="true" focusable="false">
+          <g class="bm-rec"><circle class="bm-outer" cx="319.49" cy="540" r="295.94"/><circle class="bm-groove" cx="319.49" cy="540" r="169.72"/></g>
+          <g class="bm-rec bm-rec-b"><circle class="bm-outer" cx="760.51" cy="540" r="295.94"/><circle class="bm-groove" cx="760.51" cy="540" r="169.72"/></g>
+        </svg>
+        <span class="brand-name">Pairings</span>
       </a>
 
       <p class="now-ticker" aria-live="polite">
@@ -102,7 +106,7 @@
     </section>
 
     <!-- CTA -->
-    <section class="glass cta" aria-labelledby="ctaTitle">
+    <section class="glass tint-plum cta" aria-labelledby="ctaTitle">
       <div class="cta-copy">
         <h2 id="ctaTitle">Want one built for your space?</h2>
         <p>I&rsquo;ll listen to your needs and send three sample playlists.</p>
@@ -116,7 +120,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand">A to B Side &bull; Toronto</p>
+      <p class="footer-brand">Pairings &bull; Toronto</p>
       <ul class="footer-links">
         <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="#" target="_blank" rel="noopener">Spotify</a></li>
@@ -127,7 +131,7 @@
   </footer>
 
   <!-- Spotify embed lives here; it drives real playback for tracks that have a Spotify URI. -->
-  <div class="spotify-embed-host" aria-hidden="true"><div id="spotifyEmbed"></div></div>
+  <div class="spotify-embed-host" aria-label="Spotify player"><div id="spotifyEmbed"></div></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

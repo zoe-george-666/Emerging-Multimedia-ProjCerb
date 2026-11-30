@@ -130,7 +130,7 @@ grid-column: span 3;
 
 /* Header & Footer ==================================================================================== */
 #topHeader {
-background: rgba(255, 255, 255, 0.52);
+background: oklch(1 0 0);   
 backdrop-filter: blur(20px);
 box-shadow: 0 10px 30px -12px oklch(0.35 0.11 355 / 0.28);
 min-height: 12vh;
@@ -147,6 +147,11 @@ display: flex;
 flex-direction: row;
 align-items: center;
 gap: 16px;
+}
+
+.logo {
+height: 64px;
+width: auto;
 }
 
 .rightHeader {
@@ -170,6 +175,20 @@ button {
    padding: 5px;
 }
 
+#bottomFooter {
+   background: #B2DDB0;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   box-shadow: 0 10px 30px -12px oklch(0.35 0.11 355 / 0.28);
+   min-height: 12vh;
+   max-height: 15vh;
+   width: 100%;
+}
+
+.leftFooter, .rightFooter {
+   display: flex;
+   flex-direction: row;
+}
 /* Content ==================================================================================== */
 /* Multiple Components ================================================= */
 .section {
@@ -181,6 +200,21 @@ button {
 }
 
 /* Main Page ================================================= */
+/* "Want one built for your space?" card: text left, buttons right */
+.builtForYou {
+   display: flex;
+   justify-content: space-between; /* text left, buttons right */
+   align-items: center;            /* vertically centred */
+   gap: 32px;                      /* space between text and buttons */
+   padding: 48px;                  /* space inside the card */
+}
+
+/* The two buttons side by side */
+.bfyButtons {
+   display: flex;
+   gap: 16px;                      /* space between the two buttons */
+}
+
 .sectionSample {
 max-width: 80vw;
 margin-top: 96px;
@@ -189,10 +223,7 @@ margin-top: 96px;
 .sampleMediaPlayer {
 margin-top: 64px;
 padding: 48px;
-
-display: grid;
-grid-template-columns: 1fr 2fr;
-grid-template-rows: 3fr 1fr 1fr;
+display: flex;
 }
 
 .albumOne {
@@ -257,6 +288,7 @@ margin-top: 64px;
    display: grid;
    grid-template-columns: 1fr 1fr 1fr;
    gap: 24px;
+   margin-bottom: 64px;
 }
 
 .songCards {
@@ -274,4 +306,489 @@ align-items: center;
    border: 1px solid oklch(1 0 0);
    border-radius: 16px;
    margin-bottom: 48px;
+}
+
+/* Header Links ==================================================================================== */
+/* Remove the browser's default blue + underline from links in the header */
+.leftHeader a, .rightHeader a {
+   color: inherit;
+   text-decoration: none;
+   display: flex;
+   align-items: center;
+}
+
+/* Underline whichever page you're currently on */
+.rightHeader a[aria-current="page"] h2 {
+   text-decoration: underline;
+   text-underline-offset: 6px;
+}
+
+/* Hire Me pill button */
+.hireMeButton {
+   background-color: oklch(0.3009 0.0832 2.89);
+   border-radius: 50px;
+   padding: 4px 24px;
+}
+
+.hireMeButton h2 {
+   color: oklch(0.9849 0.0467 107.23);
+}
+
+/* Rates Page ==================================================================================== */
+/* Intro + How it works ================================================= */
+.ratesIntro {
+   width: 80vw;
+   margin-top: 96px;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 48px;
+   align-items: start;
+}
+
+.ratesIntroText h1 {
+   margin-bottom: 24px;
+}
+
+.howItWorks {
+   padding: 32px;
+   border-radius: 24px;
+}
+
+.howItWorks ol {
+   margin-top: 16px;
+   padding-left: 24px;
+}
+
+/* Undo the global li styles so the numbers show */
+.howItWorks li {
+   display: list-item;
+   padding: 4px 0;
+}
+
+.howItWorks strong {
+   font-weight: 700;
+   color: oklch(0.3009 0.0832 2.89);
+}
+
+/* Pricing tiers ================================================= */
+.tierDeck {
+   width: 80vw;
+   margin-top: 64px;
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+   gap: 24px;
+}
+
+.tierCard {
+   padding: 32px;
+   border-radius: 24px;
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+}
+
+.tierPrice {
+   font-size: 64px;
+   line-height: 1;
+   font-weight: 700;
+   color: oklch(0.3009 0.0832 2.89);
+}
+
+.tierButton {
+   margin-top: auto;
+   padding: 16px 24px;
+   border-radius: 50px;
+   border: 1px solid oklch(0.3009 0.0832 2.89);
+   background: rgba(255, 255, 255, 0.72);
+   color: oklch(0.3009 0.0832 2.89);
+   text-align: center;
+   text-decoration: none;
+   font-weight: 700;
+}
+
+.tierButtonDark {
+   background: oklch(0.3009 0.0832 2.89);
+   color: oklch(0.9849 0.0467 107.23);
+}
+
+/* Testimonials ================================================= */
+#testimonials {
+   width: 80vw;
+   margin-top: 96px;
+}
+
+.testimonialDeck {
+   margin-top: 32px;
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+   gap: 24px;
+}
+
+.testimonialCard {
+   padding: 32px;
+   border-radius: 24px;
+   min-height: 120px;
+}
+
+.testimonialCard h4 {
+   font-size: 16px;
+   font-weight: 700;
+   color: oklch(0.3009 0.0832 2.89);
+}
+
+/* Hire me ================================================= */
+#hireMe {
+   width: 80vw;
+   margin: 96px 0;
+   padding: 48px;
+   box-sizing: border-box;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 48px;
+}
+
+.aboutMe {
+   display: flex;
+   gap: 24px;
+   align-items: flex-start;
+   margin: 32px 0;
+}
+
+.aboutPhoto {
+   width: 120px;
+   height: 120px;
+   border-radius: 50%;
+   object-fit: cover;
+   flex-shrink: 0;
+}
+
+/* FAQ: open/close rows with a + / − marker */
+.faq details {
+   border-top: 1px solid oklch(0.3009 0.0832 2.89 / 16%);
+   padding: 16px 0;
+}
+
+.faq details:last-child {
+   border-bottom: 1px solid oklch(0.3009 0.0832 2.89 / 16%);
+}
+
+.faq summary {
+   list-style: none;
+   cursor: pointer;
+   display: flex;
+   justify-content: space-between;
+   color: oklch(0.3009 0.0832 2.89);
+}
+
+.faq summary::-webkit-details-marker {
+   display: none;
+}
+
+.faq summary::after {
+   content: "+";
+}
+
+.faq details[open] summary::after {
+   content: "−";
+}
+
+.faq details p {
+   padding-top: 8px;
+}
+
+/* Form ================================================= */
+.hireMeForm {
+   padding: 32px;
+   border-radius: 24px;
+   background: rgba(255, 255, 255, 0.72);
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.hireMeForm h3 {
+   margin-bottom: 8px;
+}
+
+.hireMeForm label {
+   margin-top: 8px;
+   font-size: 14px;
+   color: oklch(0.3009 0.0832 2.89);
+}
+
+.hireMeForm input,
+.hireMeForm select,
+.hireMeForm textarea {
+   width: 100%;
+   box-sizing: border-box;
+   padding: 12px 16px;
+   font-size: 16px;
+   color: oklch(0.3009 0.0832 2.89);
+   background: rgba(255, 255, 255, 0.72);
+   border: 1px solid oklch(0.3009 0.0832 2.89 / 30%);
+   border-radius: 16px;
+}
+
+.hireMeForm textarea {
+   resize: vertical;
+}
+
+/* Pink outline on the field you're typing in */
+.hireMeForm input:focus,
+.hireMeForm select:focus,
+.hireMeForm textarea:focus {
+   outline: 2px solid oklch(0.5917 0.1986 6.67);
+   outline-offset: 2px;
+}
+
+.formRow {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 24px;
+}
+
+.formField {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.formNote {
+   font-size: 14px;
+}
+
+.hireMeForm .button1 {
+   margin-top: 16px;
+   cursor: pointer;
+}
+
+/* Header & Footer Fixes ==================================================================================== */
+/* Header: side padding, and let it grow instead of cutting off */
+#topHeader {
+   max-height: none;
+   padding: 16px 48px;
+   box-sizing: border-box;
+}
+
+/* "Currently Playing:" and the page name on one line */
+.currentlyPlaying {
+   display: flex;
+   gap: 8px;
+   align-items: baseline;
+}
+
+.currentlyPlaying p {
+   font-size: 14px;
+}
+
+/* Smaller nav text (only in the header) */
+.rightHeader {
+   gap: 32px;
+}
+
+.rightHeader h2 {
+   font-size: 18px;
+}
+
+.hireMeButton {
+   padding: 8px 24px;
+}
+
+/* Footer: padding, centred, social links pushed right */
+#bottomFooter {
+   max-height: none;
+   padding: 32px 48px;
+   box-sizing: border-box;
+   align-items: center;
+}
+
+#bottomFooter h2 {
+   font-size: 18px;
+   margin: 0; /* remove the browser's default h2 spacing */
+}
+
+/* Line up footer items vertically */
+.leftFooter, .rightFooter {
+   align-items: center;
+}
+
+.rightFooter {
+   justify-content: flex-end;
+   gap: 16px;
+}
+
+/* Footer links: plum pill buttons, matching Hire Me */
+.rightFooter a {
+   background-color: oklch(0.3009 0.0832 2.89);
+   border-radius: 50px;
+   padding: 8px 24px;
+   text-decoration: none;
+}
+
+/* Cream text inside the pills */
+.rightFooter a h2 {
+   color: oklch(0.9849 0.0467 107.23);
+}
+
+/* Blog Page ==================================================================================== */
+/* Page title ================================================= */
+.blogIntro {
+   width: 80vw;
+   margin-top: 96px;
+}
+
+.blogIntro h1 {
+   margin-bottom: 16px;
+}
+
+/* Make album art fill its frame (blog page only) */
+.featuredPost .album,
+.blogGrid .album {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block;
+}
+
+/* Featured post ================================================= */
+.featuredPost {
+   width: 80vw;
+   margin-top: 64px;
+   padding: 48px;
+   box-sizing: border-box;
+   display: grid;
+   grid-template-columns: 1fr 2fr;
+   gap: 48px;
+   align-items: center;
+}
+
+.featuredSong {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 8px;
+   text-align: center;
+}
+
+.featuredSong .albumFrame2,
+.postCard .albumFrame2 {
+   margin-bottom: 16px;
+}
+
+/* Posts + Recently playing ================================================= */
+.blogGrid {
+   width: 80vw;
+   margin: 64px 0 96px;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 48px;
+   align-items: start;
+}
+
+.postColumn {
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+}
+
+.postCard {
+   padding: 48px;
+   border-radius: 24px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.readMore {
+   font-size: 20px;
+   color: oklch(0.3009 0.0832 2.89);
+   text-underline-offset: 4px;
+}
+
+.loadOlder {
+   align-self: center;
+   padding: 16px 48px;
+   border: 1px solid oklch(0.3009 0.0832 2.89);
+   background: rgba(255, 255, 255, 0.72);
+   color: oklch(0.3009 0.0832 2.89);
+   font-size: 16px;
+   font-weight: 700;
+   cursor: pointer;
+}
+
+/* Recently playing card */
+.recentlyPlaying {
+   padding: 48px;
+   border-radius: 24px;
+}
+
+.nowPlaying {
+   display: grid;
+   grid-template-columns: auto 1fr;
+   gap: 24px;
+   align-items: start;
+   margin: 24px 0;
+}
+
+.nowPlaying .albumFrame2 {
+   width: 200px;
+   height: 200px;
+   margin-bottom: 0;
+}
+
+.nowPlayingInfo {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+}
+
+/* Numbered song list: numbers made with a CSS counter,
+   because the global li rule (display: flex) hides normal list numbers */
+.recentList {
+   list-style: none;
+   padding: 0;
+   counter-reset: recent;
+}
+
+.recentList li {
+   counter-increment: recent;
+   align-items: center;
+   gap: 16px;
+   padding: 12px 0;
+   border-top: 1px solid oklch(0.3009 0.0832 2.89 / 16%);
+}
+
+.recentList li p::before {
+   content: counter(recent) ". ";
+}
+
+.recentThumb {
+   width: 48px;
+   height: 48px;
+   border-radius: 8px;
+   border: 1px solid oklch(1 0 0);
+   object-fit: cover;
+   flex-shrink: 0;
+}
+
+/* Plum Header ==================================================================================== */
+/* Plum background so the white logo shows */
+#topHeader {
+   background: oklch(0.3009 0.0832 2.89);
+}
+
+/* "Pairings" and nav links in cream */
+#topHeader h1,
+#topHeader h2 {
+   color: oklch(0.9849 0.0467 107.23);
+}
+
+/* "Currently Playing: …" in slightly faded cream */
+#topHeader p {
+   color: oklch(0.9849 0.0467 107.23 / 72%);
+}
+
+/* Hire Me: pink pill so it stands out on plum */
+#topHeader .hireMeButton {
+   background-color: oklch(0.5917 0.1986 6.67);
 }

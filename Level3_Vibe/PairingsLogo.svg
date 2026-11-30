@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 20px;
+      }
+
+      .cls-2 {
+        stroke-dasharray: 10 8;
+      }
+    </style>
+  </defs>
+  <g id="Layer_12" data-name="Layer 12">
+    <circle class="cls-1" cx="760.51" cy="540" r="295.94"/>
+  </g>
+  <g id="Layer_8" data-name="Layer 8">
+    <circle class="cls-1" cx="319.49" cy="540" r="295.94"/>
+  </g>
+  <g id="Layer_9" data-name="Layer 9">
+    <circle class="cls-2" cx="319.49" cy="540" r="169.72"/>
+  </g>
+  <g id="Layer_11" data-name="Layer 11">
+    <circle class="cls-2" cx="760.51" cy="540" r="169.72"/>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pairing Notes | Pairings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header ============================================================ -->
+    <div id="topHeader">
+        <div class="leftHeader">
+            <a href="index.html"><img src="PairingsLogo.svg" alt="Pairings home" class="logo"></a>
+            <h1><a href="index.html">Pairings</a></h1>
+            <div class="currentlyPlaying"><p>Currently Playing:</p><div class="page-id"><p>Pairing Notes</p></div></div>
+        </div>
+        <nav class="rightHeader">
+            <a href="index.html"><h2>Playlists</h2></a>
+            <a href="rates.html"><h2>Rates</h2></a>
+            <a href="blog.html" aria-current="page"><h2>Blog</h2></a>
+            <a href="rates.html#hireMe" class="hireMeButton"><h2>Hire Me</h2></a>
+        </nav>
+    </div>
+
+    <div class="main">
+        <!-- Page title ==================================================== -->
+        <div class="blogIntro">
+            <h1>Pairing Notes</h1>
+            <p class="lede">What I'm listening to, and my tasting notes.</p>
+        </div>
+
+        <!-- Featured post ================================================= -->
+        <div class="featuredPost section">
+            <div class="featuredSong">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/31MOjWj3CT3dCQsMV2b8Wu?utm_source=generator&theme=0&si=8b296ccd95334747" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                
+            </div>
+            <p class="lede">Seasons change and so do these melodies. Here's what I'm listening to as the night gets longer and how I embrace the chill.</p>
+        </div>
+
+        <!-- Posts + Recently playing ====================================== -->
+        <div class="blogGrid">
+            <div class="postColumn">
+                <div class="postCard section">
+                    <div class="albumFrame2"><img src="./SVG/placeholder.svg" alt="Placeholder image" class="album"></div>
+                    <a href="#" class="readMore">Read more here</a>
+                </div>
+                <div class="postCard section">
+                    <div class="albumFrame2"><img src="./SVG/placeholder.svg" alt="Placeholder image" class="album"></div>
+                    <a href="#" class="readMore">Read more here</a>
+                </div>
+                <button type="button" class="loadOlder">Load older posts</button>
+            </div>
+
+            <div class="recentlyPlaying section">
+                <h3>Recently playing</h3>
+                <div class="nowPlaying">
+                    <div class="albumFrame2"><img src="./SVG/placeholder.svg" alt="Placeholder image" class="album"></div>
+                    <div class="nowPlayingInfo">
+                        <span class="button1">Now playing</span>
+                        <p>Song name, artist name, length of song</p>
+                    </div>
+                </div>
+                <ol class="recentList">
+                    <li><img src="./SVG/placeholder.svg" alt="Placeholder image" class="recentThumb"><p>Song name, artist name, length of song</p></li>
+                    <li><img src="./SVG/placeholder.svg" alt="Placeholder image" class="recentThumb"><p>Song name, artist name, length of song</p></li>
+                    <li><img src="./SVG/placeholder.svg" alt="Placeholder image" class="recentThumb"><p>Song name, artist name, length of song</p></li>
+                    <li><img src="./SVG/placeholder.svg" alt="Placeholder image" class="recentThumb"><p>Song name, artist name, length of song</p></li>
+                    <li><img src="./SVG/placeholder.svg" alt="Placeholder image" class="recentThumb"><p>Song name, artist name, length of song</p></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer ============================================================ -->
+    <div id="bottomFooter">
+        <div class="leftFooter">
+            <h2>Pairings • Toronto</h2>
+        </div>
+        <div class="rightFooter">
+            <h2>Instagram</h2>
+            <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener"><h2>Spotify</h2></a>
+            <a href="mailto:zoe.e.george@icloud.com"><h2>Email</h2></a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

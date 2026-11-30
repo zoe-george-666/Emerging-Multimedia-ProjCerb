@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rates · Pairings</title>
+  <meta name="description" content="Rates for Pairings music curation: The Start Up, Residency and The Night. Playlists built for cafés, bars, shops and events in Toronto.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#4e182a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rates.css">
+</head>
+<body class="page-rates">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Pairings, home">
+        <svg class="brand-mark" viewBox="20 240 1040 600" aria-hidden="true" focusable="false">
+          <g class="bm-rec"><circle class="bm-outer" cx="319.49" cy="540" r="295.94"/><circle class="bm-groove" cx="319.49" cy="540" r="169.72"/></g>
+          <g class="bm-rec bm-rec-b"><circle class="bm-outer" cx="760.51" cy="540" r="295.94"/><circle class="bm-groove" cx="760.51" cy="540" r="169.72"/></g>
+        </svg>
+        <span class="brand-name">Pairings</span>
+      </a>
+
+      <p class="now-ticker">
+        <span class="now-label">Currently Playing:</span>
+        <span class="ticker-window"><span class="ticker-text">Rates</span></span>
+      </p>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Playlists</a>
+        <a href="rates.html" aria-current="page">Rates</a>
+        <a href="blog.html">Blog</a>
+        <a class="btn btn-dark btn-sm" href="#hire">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- Intro + how it works -->
+    <section class="rates-intro">
+      <div class="intro">
+        <h1>Rates</h1>
+        <p class="lede">One person, one space at a time. I build music for your space, then I listen to how it lands and change what doesn&rsquo;t.</p>
+      </div>
+
+      <aside class="glass tint-green how-card" aria-labelledby="howTitle">
+        <h2 class="card-kicker" id="howTitle">How it works</h2>
+        <ol class="how-steps">
+          <li><b>Listen.</b> I visit or call, and learn the rooms, the menu, the crowd.</li>
+          <li><b>Build.</b> I send playlists for each part of your day or week.</li>
+          <li><b>Adjust.</b> I check in and change what isn&rsquo;t working.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <!-- Tiers -->
+    <section class="tiers" aria-label="Packages">
+
+      <article class="glass tint-pink tier" aria-labelledby="t1">
+        <h2 class="card-kicker" id="t1">The Start Up</h2>
+        <p class="tier-level" aria-label="Price level 2 of 3"><span>$</span><span>$</span><span class="dim">$</span></p>
+        <p class="tier-price"><span class="from">from</span> $350 <span class="per">one time</span></p>
+        <p class="tier-desc">Launching a new space? Don&rsquo;t really know the vibe just yet? I got you. We go over what your intentions are for the space and I build you a foundations playlist. This includes one round of changes.</p>
+        <ul class="tier-list">
+          <li>Kick-off visit or call</li>
+          <li>1 foundations playlist (4+ hrs)</li>
+          <li>1 round of changes</li>
+        </ul>
+        <button class="btn btn-light tier-btn" type="button" data-tier="startup">Ask about The Start Up</button>
+      </article>
+
+      <article class="tier tier-featured" aria-labelledby="t2">
+        <span class="pill tier-pill">Most booked</span>
+        <h2 class="card-kicker" id="t2">Residency</h2>
+        <p class="tier-level" aria-label="Price level 3 of 3"><span>$</span><span>$</span><span>$</span></p>
+        <p class="tier-price"><span class="from">from</span> $220 <span class="per">/ month</span></p>
+        <p class="tier-desc">A set for each service or day, depending on your needs. Refreshes every month.</p>
+        <ul class="tier-list">
+          <li>Sets for open, peak and close</li>
+          <li>Monthly refresh, seasonal swaps</li>
+          <li>Check-ins whenever something feels off</li>
+        </ul>
+        <button class="btn btn-light tier-btn" type="button" data-tier="residency">Book a call</button>
+      </article>
+
+      <article class="glass tint-green tier" aria-labelledby="t3">
+        <h2 class="card-kicker" id="t3">The Night</h2>
+        <p class="tier-level" aria-label="Price level 1 of 3"><span>$</span><span class="dim">$</span><span class="dim">$</span></p>
+        <p class="tier-price"><span class="from">from</span> $150 <span class="per">/ event</span></p>
+        <p class="tier-desc">Just need me for a one time event? No problem. Timed to the run of your event. Requests and no-gos honoured.</p>
+        <ul class="tier-list">
+          <li>Run-of-show timed playlist</li>
+          <li>Your requests and no-go list</li>
+          <li>Backup set, just in case</li>
+        </ul>
+        <button class="btn btn-light tier-btn" type="button" data-tier="night">Ask about The Night</button>
+      </article>
+    </section>
+
+    <p class="tiers-note">All prices in CAD, before tax. Not sure yet? <a href="index.html">Hear the work first &rarr;</a></p>
+
+    <!-- Testimonials -->
+    <section class="quotes" aria-labelledby="quotesTitle">
+      <h2 class="section-title" id="quotesTitle">What clients have to say</h2>
+      <div class="quotes-grid">
+        <figure class="glass tint-green quote">
+          <blockquote>&ldquo;Regulars started asking what was playing. That never happened before.&rdquo;</blockquote>
+          <figcaption>Rosa Example &bull; Owner &bull; Caf&eacute; Lorem</figcaption>
+        </figure>
+        <figure class="glass tint-plum quote">
+          <blockquote>&ldquo;The close-out set is perfect. People finish their drinks and leave smiling, not rushed.&rdquo;</blockquote>
+          <figcaption>Dev Placeholder &bull; Bar Manager &bull; The Ipsum Room</figcaption>
+        </figure>
+        <figure class="glass tint-pink quote">
+          <blockquote>&ldquo;Booked The Night for our launch. Every song landed when it should.&rdquo;</blockquote>
+          <figcaption>Kit Sample &bull; Founder &bull; Dolor Goods</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Hire me -->
+    <section class="glass hire" id="hire" aria-labelledby="hireTitle">
+      <div class="hire-about">
+        <h2 class="hire-title" id="hireTitle">Hire me</h2>
+
+        <div class="bio">
+          <img class="bio-photo" src="ZGself.jpg" alt="Portrait of Zo&euml;" width="120" height="120" loading="lazy">
+          <p>I&rsquo;m Zo&euml;. I&rsquo;ve worked in the service industry for the last 11 years, and I&rsquo;ve been curating music since 2021. I understand that the music in a space can make or break the moment. Allow me to take the floor and provide another exceptional service.</p>
+        </div>
+
+        <div class="faq">
+          <details name="faq">
+            <summary>Do you need a Spotify account?</summary>
+            <p>Not necessarily. Spotify&rsquo;s regular plans are for personal listening, so for playing in your space I can set your playlists up on a streaming service made for businesses. If you&rsquo;re already on one, I&rsquo;ll build there.</p>
+          </details>
+          <details name="faq">
+            <summary>What areas do you cover?</summary>
+            <p>Toronto and the GTA in person. Anywhere else by video call, with a listening walk-through over the phone.</p>
+          </details>
+          <details name="faq">
+            <summary>Is music licensing included?</summary>
+            <p>No. Playing music in a business in Canada needs a public performance licence (through Entandem, which covers SOCAN and Re:Sound). That sits with the venue, but I&rsquo;ll walk you through it.</p>
+          </details>
+          <details name="faq">
+            <summary>What if I don&rsquo;t like a playlist?</summary>
+            <p>Tell me. That&rsquo;s the Adjust step. Every tier has room for changes, and Residency gets them every month.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="glass form-card">
+        <form id="hireForm" novalidate>
+          <h3 class="card-kicker">Tell me about your space</h3>
+
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required>
+            <p class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required>
+            <p class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="fFor">What&rsquo;s it for</label>
+              <select id="fFor" name="for">
+                <option value="">Choose&hellip;</option>
+                <option>Caf&eacute;</option>
+                <option>Bar</option>
+                <option>Restaurant</option>
+                <option>Shop</option>
+                <option>Event</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fTier">Tier</label>
+              <select id="fTier" name="tier">
+                <option value="">Not sure yet</option>
+                <option value="startup">The Start Up</option>
+                <option value="residency">Residency</option>
+                <option value="night">The Night</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fMsg">The space, the crowd, the hours</label>
+            <textarea id="fMsg" name="message" rows="5" required></textarea>
+            <p class="field-error" aria-live="polite"></p>
+          </div>
+
+          <p class="form-hint">A few sentences is plenty. I reply within two days.</p>
+
+          <button class="btn btn-dark" type="submit" id="sendBtn">Send</button>
+        </form>
+
+        <div class="form-done" id="formDone" hidden tabindex="-1">
+          <svg class="brand-mark is-spinning" viewBox="20 240 1040 600" aria-hidden="true" focusable="false">
+          <g class="bm-rec"><circle class="bm-outer" cx="319.49" cy="540" r="295.94"/><circle class="bm-groove" cx="319.49" cy="540" r="169.72"/></g>
+          <g class="bm-rec bm-rec-b"><circle class="bm-outer" cx="760.51" cy="540" r="295.94"/><circle class="bm-groove" cx="760.51" cy="540" r="169.72"/></g>
+        </svg>
+          <h3>Got it. Thank you!</h3>
+          <p>I&rsquo;ll be in touch within two days. In the meantime, <a href="index.html">press play on a sample</a>.</p>
+          <button class="link-btn" type="button" id="sendAnother">Send another</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Pairings &bull; Toronto</p>
+      <ul class="footer-links">
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Spotify</a></li>
+        <li><a href="mailto:hello@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/rates.js"></script>
+</body>
+</html>

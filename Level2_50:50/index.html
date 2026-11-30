@@ -3,40 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A to B Side – Playlists</title>
+  <title>Pairings – Playlists</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ICON SPRITE
-       The 5 button shapes from SVG/ (Asset 22–26), defined once.
-       Buttons reuse them with <use href="#icon-...">.
-       No fill colour here, so CSS controls the colour. -->
-  <svg class="iconSprite" aria-hidden="true">
-    <symbol id="icon-previous" viewBox="0 0 59.82 59.82">
-      <path d="M29.91,0c16.52,0,29.91,13.39,29.91,29.91s-13.39,29.91-29.91,29.91S0,46.43,0,29.91,13.39,0,29.91,0ZM19.96,18.95v21.91h3.41v-9.7l16.48,9.51v-21.46l-16.48,9.51v-9.79h-3.41Z"/>
-    </symbol>
-    <symbol id="icon-pause" viewBox="0 0 80.15 80.15">
-      <path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM38.42,54.71h-7.67v-29.27h7.67v29.27ZM49.39,54.71h-7.67v-29.27h7.67v29.27Z"/>
-    </symbol>
-    <symbol id="icon-stop" viewBox="0 0 80.15 80.15">
-      <path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM55.29,54.95h-30.43v-29.75h30.43v29.75Z"/>
-    </symbol>
-    <symbol id="icon-next" viewBox="0 0 59.82 59.82">
-      <path d="M29.91,0C13.39,0,0,13.39,0,29.91s13.39,29.91,29.91,29.91,29.91-13.39,29.91-29.91S46.43,0,29.91,0ZM39.85,18.95v21.91h-3.41v-9.7l-16.48,9.51v-21.46l16.48,9.51v-9.79h3.41Z"/>
-    </symbol>
-    <symbol id="icon-play" viewBox="0 0 80.15 80.15">
-      <path d="M40.07,0C17.94,0,0,17.94,0,40.07s17.94,40.07,40.07,40.07,40.07-17.94,40.07-40.07S62.2,0,40.07,0ZM29.24,57.2V22.95l29.67,17.13-29.67,17.13Z"/>
-    </symbol>
-  </svg>
-
   <header>
     <div class="leftHeader">
-      <div class="logo"><!-- logo: <img src="images/logo.png" alt="A to B Side logo"> --></div>
-      <h1>A to B Side</h1>
+      <a href="index.html" class="logoLink"><img class="logo" src="images/PairingsLogoHeader.svg" alt="Pairings home"></a> <!-- logo links back to the home page -->
+      <h1><a href="index.html" class="siteName">Pairings</a></h1>
       <p>Currently Playing: Playlists</p>
     </div>
     <nav class="rightHeader">
@@ -54,118 +32,48 @@
       <p class="intro">Press play. These are the playlists I've built so far, so you can hear the work instead of reading about it.</p>
 
       <div class="playlistPlayer card">
-        <div class="mainAlbum">
-          <div class="mainAlbumFrame"><!-- album art --></div>
-          <button class="btn btnDark">Now playing</button> <!-- pop-up window with song info -->
-        </div>
-
-        <div class="playlist">
-          <h3>Sample Playlist Title</h3> <!-- pull from Spotify -->
-          <p>Playlist description with # of tracks, genre tags, mood tags. Details of who it's for and why it works.</p> <!-- pulled info from Spotify -->
-          <ol class="trackList">
-            <li>Song name, artist name, length of song</li>
-            <li>Song name, artist name, length of song</li>
-            <li>Song name, artist name, length of song</li>
-            <li>Song name, artist name, length of song</li>
-            <li>Song name, artist name, length of song</li>
-          </ol>
-        </div>
-
-        <div class="playlistControls">
-          <div class="controlButtons">
-            <button class="iconBtn iconBtnSmall" aria-label="Previous track">
-              <svg aria-hidden="true"><use href="#icon-previous"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Play"> <!-- JS will swap to #icon-stop while playing -->
-              <svg aria-hidden="true"><use href="#icon-play"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Pause">
-              <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnSmall" aria-label="Next track">
-              <svg aria-hidden="true"><use href="#icon-next"></use></svg>
-            </button>
-          </div>
-          <div class="progressBar"></div>
-          <p class="trackTime">00:00 / 00:00</p>
-        </div>
+        <!-- Spotify's ready-made player: cover art, track list and play controls all come from Spotify.
+             To show a different playlist, swap the ID after /embed/playlist/ in the src. -->
+        <iframe class="spotifyEmbed"
+                title="Spotify player: sample playlist"
+                src="https://open.spotify.com/embed/playlist/0vAQPEBtAqeh7bw6OrfCXO?utm_source=generator&theme=0"
+                width="100%" height="352"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
       </div>
     </section>
 
     <section class="featuredSongs">
       <h2>Featured Songs</h2>
 
+      <!-- Each card holds Spotify's ready-made track player.
+           To change a song, swap the ID after /embed/track/ in its src. -->
       <div class="songCards">
         <article class="songCard card">
-          <div class="cardFrame"><!-- album art --></div>
-          <p class="songName">Song name</p>
-          <p class="artistName">Artist name</p>
-          <div class="songProgress">
-            <div class="progressBar"></div>
-            <p class="trackTime">00:00 / 00:00</p>
-          </div>
-          <div class="controlButtons">
-            <button class="iconBtn iconBtnSmall" aria-label="Previous track">
-              <svg aria-hidden="true"><use href="#icon-previous"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Play"> <!-- JS will swap to #icon-stop while playing -->
-              <svg aria-hidden="true"><use href="#icon-play"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Pause">
-              <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnSmall" aria-label="Next track">
-              <svg aria-hidden="true"><use href="#icon-next"></use></svg>
-            </button>
-          </div>
+          <iframe class="spotifyEmbed"
+                  title="Spotify player: featured song 1"
+                  src="https://open.spotify.com/embed/track/2iRe0Fl9YPUDygrkfWzPUr?utm_source=generator&theme=0"
+                  width="100%" height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"></iframe>
         </article>
 
         <article class="songCard card">
-          <div class="cardFrame"><!-- album art --></div>
-          <p class="songName">Song name</p>
-          <p class="artistName">Artist name</p>
-          <div class="songProgress">
-            <div class="progressBar"></div>
-            <p class="trackTime">00:00 / 00:00</p>
-          </div>
-          <div class="controlButtons">
-            <button class="iconBtn iconBtnSmall" aria-label="Previous track">
-              <svg aria-hidden="true"><use href="#icon-previous"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Play"> <!-- JS will swap to #icon-stop while playing -->
-              <svg aria-hidden="true"><use href="#icon-play"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Pause">
-              <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnSmall" aria-label="Next track">
-              <svg aria-hidden="true"><use href="#icon-next"></use></svg>
-            </button>
-          </div>
+          <iframe class="spotifyEmbed"
+                  title="Spotify player: featured song 2"
+                  src="https://open.spotify.com/embed/track/7dlBX0PpcFMnUh4wNiHqHe?utm_source=generator&theme=0"
+                  width="100%" height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"></iframe>
         </article>
 
         <article class="songCard card">
-          <div class="cardFrame"><!-- album art --></div>
-          <p class="songName">Song name</p>
-          <p class="artistName">Artist name</p>
-          <div class="songProgress">
-            <div class="progressBar"></div>
-            <p class="trackTime">00:00 / 00:00</p>
-          </div>
-          <div class="controlButtons">
-            <button class="iconBtn iconBtnSmall" aria-label="Previous track">
-              <svg aria-hidden="true"><use href="#icon-previous"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Play"> <!-- JS will swap to #icon-stop while playing -->
-              <svg aria-hidden="true"><use href="#icon-play"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnLarge" aria-label="Pause">
-              <svg aria-hidden="true"><use href="#icon-pause"></use></svg>
-            </button>
-            <button class="iconBtn iconBtnSmall" aria-label="Next track">
-              <svg aria-hidden="true"><use href="#icon-next"></use></svg>
-            </button>
-          </div>
+          <iframe class="spotifyEmbed"
+                  title="Spotify player: featured song 3"
+                  src="https://open.spotify.com/embed/track/6JsPM0BvsntbVnVvpmiyet?utm_source=generator&theme=0"
+                  width="100%" height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"></iframe>
         </article>
       </div>
     </section>
@@ -184,14 +92,14 @@
   </main>
 
   <footer>
-    <p class="leftFooter">A to B Side • Toronto</p>
+    <p class="leftFooter">Pairings • Toronto</p>
     <div class="rightFooter">
       <a href="#">Instagram</a> <!-- add Instagram URL -->
-      <a href="#">Spotify</a>   <!-- add Spotify profile URL -->
-      <a href="#">Email</a>     <!-- change to mailto:your@email -->
+      <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener">Spotify</a>
+      <a href="mailto:zoe.e.george@icloud.com">Email</a>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

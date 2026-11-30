@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pairings – Pairing Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="leftHeader">
+      <a href="index.html" class="logoLink"><img class="logo" src="images/PairingsLogoHeader.svg" alt="Pairings home"></a> <!-- logo links back to the home page -->
+      <h1><a href="index.html" class="siteName">Pairings</a></h1>
+      <p>Currently Playing: Pairing Notes</p>
+    </div>
+    <nav class="rightHeader">
+      <a href="index.html">Playlists</a>
+      <a href="rates.html">Rates</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="rates.html#hire" class="btn btnDark">Hire Me</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="blogIntro">
+      <h2>Pairing Notes</h2>
+      <p class="intro">What I'm listening to, and my tasting notes.</p>
+    </section>
+
+    <!-- Latest post -->
+    <section class="currentlyListening card">
+      <!-- Spotify player. To change the song, swap the ID after /embed/track/ in the src. -->
+      <iframe class="spotifyEmbed"
+              title="Spotify player: latest post song"
+              src="https://open.spotify.com/embed/track/0CVbCtcdXAIw00YBXXbneu?utm_source=generator&theme=0"
+              width="100%" height="352"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+      <!-- BLURB: replace this text with a few sentences about the song -->
+      <p class="postText">Seasons change and so do the tunes. Here's what I'm listening to as the night gets longer and how I embrace the chill.</p>
+    </section>
+
+    <div class="blogGrid">
+
+      <!-- Older posts: each has a Spotify player + a blurb.
+           To change a song, swap the ID after /embed/track/ in its src. -->
+      <section class="postList" aria-label="Older posts">
+        <article class="postCard card">
+          <iframe class="spotifyEmbed"
+                  title="Spotify player: blog post song 1"
+                  src="https://open.spotify.com/embed/track/168mDRF95TUgri1Kbl9GYA?utm_source=generator&theme=0"
+                  width="100%" height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"></iframe>
+          <!-- BLURB: replace this text with a few sentences about the song -->
+          <p class="postBlurb">Write a little blurb about this song here: where you first heard it, what it pairs with, and why it made the list.</p>
+          <a href="#">Read more here</a> <!-- link to the post page later -->
+        </article>
+        <article class="postCard card">
+          <iframe class="spotifyEmbed"
+                  title="Spotify player: blog post song 2"
+                  src="https://open.spotify.com/embed/track/3A76MiaWa4n0leiY6VDNPV?utm_source=generator&theme=0"
+                  width="100%" height="352"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"></iframe>
+          <!-- BLURB: replace this text with a few sentences about the song -->
+          <p class="postBlurb">Write a little blurb about this song here: where you first heard it, what it pairs with, and why it made the list.</p>
+          <a href="#">Read more here</a> <!-- link to the post page later -->
+        </article>
+        <a href="#" class="btn btnLight loadMore">Load older posts</a> <!-- placeholder -->
+      </section>
+
+      <!-- Recently playing -->
+      <section class="recentlyPlaying card">
+        <h3>Recently playing</h3>
+        <!-- Spotify playlist player. To change it, swap the ID after /embed/playlist/ in the src. -->
+        <iframe class="spotifyEmbed"
+                title="Spotify player: recently playing playlist"
+                src="https://open.spotify.com/embed/playlist/0gXzAhELOyETMZNpyruwfQ?utm_source=generator&theme=0"
+                width="100%" height="600"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p class="leftFooter">Pairings • Toronto</p>
+    <div class="rightFooter">
+      <a href="#">Instagram</a> <!-- add Instagram URL -->
+      <a href="https://open.spotify.com/user/zoe_george_" target="_blank" rel="noopener">Spotify</a>
+      <a href="mailto:zoe.e.george@icloud.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

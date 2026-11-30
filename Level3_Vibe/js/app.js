@@ -37,7 +37,7 @@
   function artHTML(item, foot) {
     if (item.image) return `<img src="${esc(item.image)}" alt="" loading="lazy">`;
     const v = item.art ?? hash(item.id || item.name) % 4;
-    return `<div class="art-gen ag-v${v}"><span class="ag-title">${esc(item.name)}</span><span class="ag-foot">${esc(foot || "A to B Side")}</span></div>`;
+    return `<div class="art-gen ag-v${v}"><span class="ag-title">${esc(item.name)}</span><span class="ag-foot">${esc(foot || "Pairings")}</span></div>`;
   }
 
   const plSource = (p) => `pl:${p.id}`;
@@ -114,7 +114,9 @@
 
     $("#plArt").innerHTML = artHTML(p, `${count} tracks`);
     $("#plTitle").textContent = p.name;
-    $("#plMeta").textContent = `${count} tracks · ${fmtLong(total)}${p.space ? ` · ${p.space}` : ""}`;
+    // Only show a runtime when every track is loaded (big playlists are trimmed to a sample).
+    const runtime = p.tracks.length >= count ? ` · ${fmtLong(total)}` : "";
+    $("#plMeta").textContent = `${count} tracks${runtime}${p.space ? ` · ${p.space}` : ""}`;
     $("#plTags").innerHTML =
       (p.genres || []).map((g) => `<li class="tag tag-genre">${esc(g)}</li>`).join("") +
       (p.moods || []).map((m) => `<li class="tag tag-mood">${esc(m)}</li>`).join("");
@@ -162,7 +164,7 @@
     const grid = $("#featuredGrid");
     if (!featured.length) { grid.closest(".featured").hidden = true; return; }
     grid.innerHTML = featured.map((t, i) => `
-      <article class="glass feat-card" data-scope="featured" data-index="${i}">
+      <article class="glass feat-card ${["tint-green", "tint-pink", ""][i % 3]}" data-scope="featured" data-index="${i}">
         <span class="pill pill-dark feat-badge">Now playing</span>
         <div class="art art-sm">${artHTML(t, artists(t))}</div>
         <p class="feat-name">${esc(t.name)}</p>
@@ -326,6 +328,10 @@
     navToggle.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("is-open", open);
   });
+  $$("a", nav).forEach((a) => a.addEventListener("click", () => {
+    navToggle.setAttribute("aria-expanded", "false");
+    nav.classList.toggle("is-open", false);
+  }));
 
   /* ---------- Go ---------- */
 

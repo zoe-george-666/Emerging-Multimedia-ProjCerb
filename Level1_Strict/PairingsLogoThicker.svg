@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 234 1054 612">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #4e182a;
+        stroke-miterlimit: 10;
+        stroke-width: 20px;
+      }
+
+      .cls-2 {
+        stroke-dasharray: 10 8;
+      }
+
+      .cls-3 {
+        fill: #4e182a;
+      }
+    </style>
+  </defs>
+  <g id="Layer_8" data-name="Layer 8">
+    <circle class="cls-1" cx="319.49" cy="540" r="295.94"/>
+  </g>
+  <g id="Layer_9" data-name="Layer 9">
+    <circle class="cls-2" cx="319.49" cy="540" r="169.72"/>
+  </g>
+  <g id="Layer_10" data-name="Layer 10">
+    <circle class="cls-3" cx="319.49" cy="540" r="23.21"/>
+  </g>
+  <g id="Layer_11" data-name="Layer 11">
+    <circle class="cls-2" cx="760.51" cy="540" r="169.72"/>
+  </g>
+  <g id="Layer_12" data-name="Layer 12">
+    <circle class="cls-1" cx="760.51" cy="540" r="295.94"/>
+  </g>
+  <g id="Layer_13" data-name="Layer 13">
+    <circle class="cls-3" cx="760.51" cy="540" r="23.21"/>
+  </g>
+</svg>

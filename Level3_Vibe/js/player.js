@@ -57,12 +57,13 @@ window.Player = (() => {
   function createController(uri) {
     const el = document.getElementById("spotifyEmbed");
     if (!el || !iframeApi) return;
-    iframeApi.createController(el, { uri, width: 300, height: 80 }, (c) => {
+    iframeApi.createController(el, { uri, width: "100%", height: 80 }, (c) => {
       controller = c;
 
       c.addListener("playback_update", (e) => {
         if (state.mode !== "spotify") return;
         const { isPaused, position, duration } = e.data;
+        if (!isPaused) document.body.classList.remove("embed-nudge");
         state.isPaused = isPaused;
         state.position = position;
         if (duration) state.duration = duration;
@@ -86,11 +87,20 @@ window.Player = (() => {
 
   function startSpotify(track, autoplay) {
     state.mode = "spotify";
+    // The Spotify player docks in the corner once something real is playing.
+    document.body.classList.add("has-embed");
     controller.loadUri(track.uri);
     if (autoplay) {
       controller.play();
       // loadUri is async inside the embed; nudge play once more if needed.
       setTimeout(() => { if (state.track === track && state.isPaused) controller.play(); }, 700);
+      // Still silent? The browser blocked autoplay: ask for one tap on Spotify's own button.
+      setTimeout(() => {
+        if (state.track === track && state.isPaused) {
+          document.body.classList.add("embed-nudge");
+          notice("Your browser blocked autoplay. Tap play on the Spotify player in the corner once, then our controls take over.");
+        }
+      }, 2500);
     }
   }
 
@@ -121,6 +131,9 @@ window.Player = (() => {
 
   function load(track, autoplay = true) {
     if (!track) return;
+    if (location.protocol === "file:") {
+      notice("Spotify can't play from a file opened directly. Open the site with Live Server instead.");
+    }
     state.track = track;
     state.position = 0;
     state.duration = track.durationMs || 0;
