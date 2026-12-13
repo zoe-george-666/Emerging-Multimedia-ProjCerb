@@ -806,3 +806,11 @@ align-items: center;
 #topHeader .hireMeButton {
    background-color: oklch(0.5917 0.1986 6.67);
 }
+
+
+/* Keep backgrounds when the page is printed or saved as a full-page screenshot.
+   iPhone full-page screenshots use the print path, which drops backgrounds by default. */
+*, *::before, *::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

@@ -594,3 +594,11 @@ body.embed-nudge .spotify-embed-host { animation: embed-nudge 1.2s ease-in-out i
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+
+/* Keep backgrounds when the page is printed or saved as a full-page screenshot.
+   iPhone full-page screenshots use the print path, which drops backgrounds by default. */
+*, *::before, *::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

@@ -875,3 +875,11 @@ footer {
     padding-inline: 1.2em;
   }
 }
+
+
+/* Keep backgrounds when the page is printed or saved as a full-page screenshot.
+   iPhone full-page screenshots use the print path, which drops backgrounds by default. */
+*, *::before, *::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
