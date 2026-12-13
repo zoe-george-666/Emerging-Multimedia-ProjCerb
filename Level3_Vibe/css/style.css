@@ -228,6 +228,32 @@ body.is-playing .brand-mark .bm-rec,
 .intro { padding: clamp(3rem, 8vw, 5.5rem) 0 2rem; max-width: 62ch; }
 .intro h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
 .lede { font-size: clamp(1rem, 1.6vw, 1.2rem); margin: 1rem 0 0; }
+.intro h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.intro-playlists { padding-top: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 5rem; }
+
+/* ---------- Landing hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.hero-kicker { margin: 0 0 1.4rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.2vw, 5.4rem); line-height: 1; letter-spacing: -0.04em; }
+.hero-lede { font-size: clamp(1rem, 1.7vw, 1.25rem); max-width: 46ch; margin: 1.4rem 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+
+.hero-steps {
+  list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 2.2rem);
+  display: grid; gap: 1.3rem;
+}
+.hero-steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: baseline; font-size: .92rem; }
+.hero-steps li + li { padding-top: 1.3rem; border-top: 1px solid var(--line); }
+.hero-steps strong { display: block; font-size: 1rem; margin-bottom: .2rem; }
+.step-num {
+  font-weight: 700; font-size: .8rem; color: var(--cream); background: var(--pink);
+  border-radius: 999px; padding: .3em .7em;
+}
 
 /* ---------- Playlist tabs ---------- */
 .playlist-tabs {
@@ -522,6 +548,7 @@ body.embed-nudge .spotify-embed-host { animation: embed-nudge 1.2s ease-in-out i
 }
 
 @media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
   .nav-toggle { display: inline-block; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
@@ -554,6 +581,7 @@ body.embed-nudge .spotify-embed-host { animation: embed-nudge 1.2s ease-in-out i
   .t-main { flex-direction: column; }
   .track { padding: .8rem .6rem; }
   .cta-actions, .cta-actions .btn { width: 100%; }
+  .hero-actions .btn { flex: 1 1 100%; }
   .footer-links { gap: 1.5rem; }
 }
 

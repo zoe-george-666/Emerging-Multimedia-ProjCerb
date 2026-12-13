@@ -308,6 +308,15 @@ align-items: center;
    margin-bottom: 48px;
 }
 
+.landing {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between; /* text left, buttons right */
+   align-items: flex-start;      /* left-aligned, natural width */
+   gap: 32px;                      /* space between text and buttons */
+   padding: 48px;
+}
+
 /* Header Links ==================================================================================== */
 /* Remove the browser's default blue + underline from links in the header */
 .leftHeader a, .rightHeader a {

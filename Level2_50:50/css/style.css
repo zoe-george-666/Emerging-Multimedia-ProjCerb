@@ -309,6 +309,40 @@ footer {
 
 
 /* =========================================================
+   5b. LANDING (home page intro card)
+   ========================================================= */
+.landing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* keeps the buttons their natural width */
+  gap: 1.25rem;
+  padding: 4.5rem;           /* same as the Hire me panel */
+}
+
+/* Bigger than the site-wide h1: this is the page's main headline */
+.landing h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.landingSub {
+  max-width: 60ch;
+  font-size: 1.15rem;        /* matches .intro */
+}
+
+.landingButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* "Take a listen" jump: leave some space above the section heading */
+.samplePlaylists {
+  scroll-margin-top: 2rem;
+}
+
+
+/* =========================================================
    6. SAMPLE PLAYLISTS
    ========================================================= */
 .samplePlaylists > h2 {
@@ -821,7 +855,8 @@ footer {
     padding: 2rem 1.5rem;
   }
 
-  .builtForYou {
+  .builtForYou,
+  .landing {
     padding: 2.5rem 1.5rem;
   }
 
