@@ -28,6 +28,11 @@ Spacing, Radius & Grids
 */
 /* Main ==================================================================================== */
 
+/* Solid white page background so iPhone full-page screenshots don't come out black */
+html, body {
+background: #FFFFFF;
+}
+
 * { 
 font-family: "Space Mono", monospace;
 font-weight: 400;

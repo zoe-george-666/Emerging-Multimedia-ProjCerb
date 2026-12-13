@@ -29,7 +29,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Solid colour on the page itself so the body gradient paints on the body,
+     which keeps it in iPhone full-page screenshots */
+  background: #f8dde3;
+}
 
 body {
   margin: 0;

@@ -50,6 +50,13 @@ body {
   color: var(--burgundy);
   line-height: 1.5;
   background: var(--cream);
+  isolation: isolate;       /* keeps the fixed gradient layer above the body's cream */
+}
+
+/* Solid colour on the page itself so the body paints its own background,
+   which keeps it in iPhone full-page screenshots */
+html {
+  background: var(--cream);
 }
 
 /* Full-page gradient, fixed behind everything.
